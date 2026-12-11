@@ -1,0 +1,7 @@
+{
+  "note": "Ours, pooled over 5 seeds x 800 test intents",
+  "n_false_reject": 0,
+  "n_unsafe_accept": 0,
+  "false_reject_by_noise": {},
+  "false_reject_by_reason": {}
+}

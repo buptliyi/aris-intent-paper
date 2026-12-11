@@ -1,0 +1,28 @@
+{
+  "systems": {
+    "B1 Regex-only": {
+      "ms_per_intent": 0.12050713327092429,
+      "intents_per_second": 8298.26395215791,
+      "n": 1000,
+      "repetitions": 3
+    },
+    "B2 Keyword-BOW": {
+      "ms_per_intent": 0.19511829999585947,
+      "intents_per_second": 5125.095903465849,
+      "n": 1000,
+      "repetitions": 3
+    },
+    "B3 IMKB-parse only": {
+      "ms_per_intent": 0.352561333294337,
+      "intents_per_second": 2836.3859151994607,
+      "n": 1000,
+      "repetitions": 3
+    },
+    "Ours (IMKB + verify)": {
+      "ms_per_intent": 0.2932328333457311,
+      "intents_per_second": 3410.259310290016,
+      "n": 1000,
+      "repetitions": 3
+    }
+  }
+}

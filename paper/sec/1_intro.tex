@@ -1,0 +1,66 @@
+\section{Introduction}
+\label{sec:intro}
+
+Intent-based networking (IBN) has been standardized as a way to raise the level
+of abstraction in network management: an operator expresses a desired outcome,
+and the system is responsible for translating, validating and realizing it
+\cite{clemm2022rfc9315,3gpp28312}. In radio access networks (RAN), such
+intents are short natural-language statements over a small but physically
+constrained vocabulary, e.g., ``keep the handover failure rate of cell 7 below
+2\% during peak hours''. Two failure modes are possible. The first is a
+\emph{parsing} failure: synonyms, colloquialisms, unit variants and typos can
+make a well-formed intent unrecognizable to a rigid extractor. The second, more
+consequential, is a \emph{validation} failure: an intent may be parsed
+perfectly yet be physically impossible or internally contradictory, e.g.,
+asking to ``minimize'' a coverage probability, specifying a latency of
+$-5$~ms, or omitting the scope in which the target applies. Acting on such an
+intent can drive a live network into an undesirable state.
+
+Most prior work addresses one side of this problem. Neural semantic parsers
+\cite{zettlemoyer2005learning,berant2013semantic,dong2016language,wang2015building}
+and, more recently, pre-trained and instruction-tuned language models
+\cite{vaswani2017attention,devlin2019bert,ouyang2022training,hu2022lora,rajpurkar2016squad}
+map language to structured representations but are typically evaluated only on
+\emph{parse accuracy}; they are not obliged to decide whether the produced
+structure is admissible. Conversely, knowledge-graph and rule-based validation
+work \cite{hogan2021knowledge,nickel2016review} assumes a clean, already
+structured input. When parsing and verification are built independently, the
+two components disagree about what a metric \emph{is}, which units are legal,
+and which operators are compatible --- the consistency gap we identify above.
+
+In this paper we make a different design choice. We formalize the domain
+knowledge once, in a single \textbf{Intent Meta-Knowledge Base} (IMKB), and
+derive \emph{both} the parser and the verifier from it. The parser uses the
+IMKB as a grounding lexicon (aliases, unit normalization tables, scope
+vocabulary), while the verifier uses the same entries as constraints (canonical
+units, physical ranges, operator--polarity compatibility, required slots) plus
+six explicit rule families. A rejection therefore carries machine-readable
+reason codes that trace directly back to a specific knowledge-base entry. This
+makes the decision auditable and, we argue, is the central advantage over a
+free-form parser followed by an unrelated sanity check.
+
+Our contributions are:
+\begin{itemize}
+\item A machine-readable IMKB schema for RAN optimization intents that jointly
+      constrains parsing and verification, with eight metrics, four operator
+      classes, five scope types and six verification rules.
+\item A deterministic, training-free, IMKB-guided parser that recovers
+      synonyms, multi-word unit aliases and single-character typos, and a
+      rule-based verifier that emits auditable accept/reject decisions with
+      reason codes.
+\item A fully reproducible benchmark and evaluation protocol in which every
+      reported number is generated from public code and stored as plain JSON;
+      tables and figures are rendered directly from those JSON files, so the
+      paper and the raw results cannot diverge.
+\item An empirical study including baselines, component and rule ablations,
+      noise robustness, per-rule verification recall, a paired bootstrap
+      significance test, error analysis, wall-clock efficiency, and an
+      out-of-distribution stress test that exposes the \emph{fail-closed}
+      behaviour imposed by a closed knowledge base.
+\end{itemize}
+
+We emphasize that our benchmark is synthetic and closed-world. Accordingly, we
+do \emph{not} claim human-level intent understanding; the in-distribution
+scores should be read as evidence of internal consistency between parsing and
+verification, and the out-of-distribution stress test is included precisely to
+characterize the resulting coverage--safety trade-off (Sec.~\ref{sec:stress}).

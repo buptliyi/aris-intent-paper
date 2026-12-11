@@ -1,0 +1,132 @@
+\section{Method}
+\label{sec:method}
+
+\subsection{Intent Meta-Knowledge Base}
+\label{sec:imkb}
+
+The IMKB is a single JSON document $\mathcal{K}$ that defines the closed world
+of admissible RAN optimization intents. It contains five typed blocks:
+
+\begin{itemize}
+\item \textbf{Metrics.} Eight metrics --- handover failure rate (\%),
+      throughput (Mbps), latency (ms), BLER (\%), PRB utilization (\%),
+      energy consumption (W), coverage probability (\%) and RSRP (dBm).
+      Each entry declares a list of surface \emph{aliases}, a canonical
+      \emph{unit}, a physically feasible \emph{range} (e.g.\ $[0,10000]$ Mbps
+      for throughput and $[-140,-40]$ dBm for RSRP), a \emph{polarity}
+      (lower-better, higher-better or bounded), and the set of
+      \emph{compatible operators}.
+\item \textbf{Operators.} Four classes --- \texttt{minimize},
+      \texttt{maximize}, \texttt{keep\_below}, \texttt{keep\_above} --- each
+      with a lexicon of surface phrasings and a fixed priority used to break
+      ties when several phrases occur.
+\item \textbf{Unit normalization.} A map from canonical units to their legal
+      surface variants, including multi-word forms such as
+      ``megabits per second'' $\to$ Mbps and ``per cent'' $\to$ \%.
+\item \textbf{Scopes.} Five scope types (sector, cell, slice, region,
+      ue\_group) with their vocabularies and a finite set of scope identifiers.
+\item \textbf{Required slots and rules.} The slot set
+      $\{\text{metric}, \text{operator}, \text{target\_value}, \text{unit},
+      \text{scope\_type}\}$ and the six verification rules $V_1 \ldots V_6$.
+\end{itemize}
+
+The design principle is that $\mathcal{K}$ is the \emph{only} source of domain
+knowledge: the parser reads it as a grounding lexicon and the verifier reads it
+as a constraint set. No rule, alias, range or threshold is duplicated in code.
+Figure~\ref{fig:arch} illustrates the two projections.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig1_architecture.png}
+\caption{Overview. A natural-language RAN intent is grounded against the IMKB
+by a deterministic parser into a structured tuple; a consistency verifier,
+\emph{reading the same IMKB}, returns accept/reject with reason codes. One
+shared schema constrains both stages, which is the mechanism that closes the
+consistency gap identified in Sec.~\ref{sec:intro}.}
+\label{fig:arch}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{ll}
+\toprule
+ID & Check \\
+\midrule
+V1 & canonical unit legality \\
+V2 & physical-range feasibility \\
+V3 & operator--polarity compatibility \\
+V4 & required-slot completeness \\
+V5 & objective--constraint consistency \\
+V6 & metric membership \\
+\bottomrule
+\end{tabular}
+\caption{The six verification rule families stored in the IMKB. Each rule is
+independently switchable for ablation (Sec.~\ref{sec:ablation}).}
+\label{tab:rules}
+\end{table}
+
+\subsection{IMKB-guided parser}
+\label{sec:parser}
+
+Given an intent string $x$, the parser emits a tuple
+$y = (m, o, v, u, s, \mathit{id}, C)$, where $m$ is a metric identifier (or
+$\varnothing$ if the metric is outside $\mathcal{K}$), $o$ an operator, $v$ a
+numeric target, $u$ a normalized unit, $s$ a scope type, $\mathit{id}$ a scope
+identifier, and $C$ a list of attached constraints. The procedure is
+deterministic and training-free:
+
+\paragraph{Clause splitting.} $x$ is split into a main clause and an optional
+attached constraint clause; the latter is parsed recursively into $C$ so that
+V5 can compare the primary objective with its constraint.
+
+\paragraph{Metric grounding.} Aliases of $\mathcal{K}$ are matched by
+longest-phrase-first exact lookup over normalized text. If no alias matches, a
+bounded fuzzy pass compares candidate tokens against aliases using
+Levenshtein distance $\le 1$; aliases shorter than four characters are
+excluded from this pass to prevent short strings such as \texttt{tp} from
+being spuriously matched to common words like \texttt{to}. A metric that still
+cannot be grounded is represented as $\varnothing$, which is the parser's
+explicit ``outside the knowledge base'' state (later tested by V6).
+
+\paragraph{Operator, scope and value detection.} Operator phrases are matched
+with the priority declared in $\mathcal{K}$; scope phrases yield $s$ and
+$\mathit{id}$. For value extraction, multi-word unit aliases are first
+rewritten to their canonical spelling so that expressions such as
+``12 megabits per second'' are captured by a single numeric-plus-unit match;
+the unit is then normalized through $\mathcal{K}$, and the numeric target is
+parsed allowing colloquial and alternative numeric formats.
+
+\paragraph{Complexity.} All stages are linear scans over a small fixed
+lexicon; no model inference, no gradient updates and no external service are
+involved.
+
+\subsection{Consistency verifier}
+\label{sec:verifier}
+
+The verifier takes the tuple $y$ and returns
+$\{\texttt{valid}, \texttt{reasons}\}$. Each rule is a direct projection of a
+$\mathcal{K}$ entry:
+V1 checks $u = \mathcal{K}[m].\text{unit}$;
+V2 checks $v \in \mathcal{K}[m].\text{range}$;
+V3 checks $o \in \mathcal{K}[m].\text{compatible\_ops}$;
+V4 checks that every required slot is non-empty;
+V5 checks that constraint targets do not contradict the primary objective;
+V6 checks $m \neq \varnothing$.
+Reasons are de-duplicated and sorted, so a rejection is a stable,
+machine-readable list of rule identifiers. When a grounding component is
+unavailable the parser emits $\varnothing$ or a missing unit rather than a
+guess; the verifier then rejects on V4/V6. We call this \emph{fail-closed}
+behaviour and evaluate it explicitly in Sec.~\ref{sec:stress}.
+
+\subsection{Why a shared schema matters}
+\label{sec:shared}
+
+If parsing and verification were derived from different resources, a parser
+could accept a unit that the verifier considers illegal, or normalize a target
+into a range that the verifier never checks. Because both are functions of the
+same $\mathcal{K}$, every accepted tuple is by construction consistent with
+the declared domain, and every rejection cites the exact entry that was
+violated. This also makes rule ablation well-defined: disabling $V_i$ in
+$\mathcal{K}$'s projection changes only the verifier, leaving parsing
+untouched, which lets us attribute unsafe accepts to individual rules.

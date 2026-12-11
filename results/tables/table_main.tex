@@ -1,0 +1,16 @@
+\begin{table*}[t]
+\centering
+\resizebox{\textwidth}{!}%
+{\begin{tabular}{lcccccc}
+\toprule
+System & Slot F1 & Exact & Ver. F1 & Unsafe$\downarrow$ & V\&C$\uparrow$ & Reason Acc. \\
+\midrule
+B1 Regex-only & 0.864$\pm$0.002 & 0.194$\pm$0.010 & 0.000$\pm$0.000 & 1.000$\pm$0.000 & 0.193$\pm$0.012 & 0.000$\pm$0.000 \\
+B2 Keyword-BOW & 0.966$\pm$0.001 & 0.794$\pm$0.008 & 0.000$\pm$0.000 & 1.000$\pm$0.000 & 0.748$\pm$0.016 & 0.000$\pm$0.000 \\
+B3 IMKB-parse only & 1.000$\pm$0.000 & 1.000$\pm$0.000 & 0.000$\pm$0.000 & 1.000$\pm$0.000 & 1.000$\pm$0.000 & 0.000$\pm$0.000 \\
+\textbf{Ours} (IMKB + verify) & 1.000$\pm$0.000 & 1.000$\pm$0.000 & 1.000$\pm$0.000 & 0.000$\pm$0.000 & 1.000$\pm$0.000 & 1.000$\pm$0.000 \\
+\bottomrule
+\end{tabular}}
+\caption{Main results on the IMKB-Intent benchmark, mean $\pm$ std over 5 seeds (800 test intents per seed). Unsafe = fraction of invalid intents wrongly accepted; V\&C = fraction of valid intents accepted with a fully correct parse. The deterministic pipeline yields near-zero seed variance.}
+\label{tab:main}
+\end{table*}

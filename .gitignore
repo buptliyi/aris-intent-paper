@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# LaTeX build artifacts (keep sources and the final PDF only)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.synctex.gz
+paper/*.run.xml
+paper/*.brf
+paper/*.bcf
+paper/*.nav
+paper/*.snm
+
+# Local tooling / caches
+.tools/
+.tectonic/
+*.zip
+.DS_Store
+Thumbs.db
+
+# Keep generated results and figures under version control:
+# !results/

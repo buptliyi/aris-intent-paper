@@ -1,0 +1,39 @@
+\section{Limitations}
+\label{sec:limitations}
+
+\textbf{Synthetic, closed-world data.} IMKB-Intent is generated
+deterministically from the same schema the system reads. There are no real
+operator logs, no human-authored intents, and no inter-annotator study. The
+perfect in-distribution scores therefore measure consistency, not
+generalization; we discuss this explicitly in Sec.~\ref{sec:honest} and
+provide an OOD stress test to expose the boundary.
+
+\textbf{Finite knowledge base.} The current IMKB enumerates only eight
+metrics, four operator classes, five scope types and six rules. Real 3GPP
+intent catalogues are far larger, and units/ranges here stem from engineering
+priors rather than field measurements. Extending coverage requires curating
+the schema, which is manual work.
+
+\textbf{Coverage--safety trade-off.} Fail-closed behaviour is safe but
+conservative: as shown in Sec.~\ref{sec:stress}, ungroundable intents are
+rejected rather than partially interpreted. In a live system this must be
+paired with a human-in-the-loop escalation path and an alias-induction
+mechanism, otherwise legitimate but novel phrasings are simply dropped.
+
+\textbf{No learned component and English only.} The parser is purely symbolic;
+it cannot handle compositional or multi-sentence intents, negation,
+disjunction, or pragmatic ambiguity that a neural model might resolve. All
+experiments are in English, and no multilingual evaluation is performed.
+
+\textbf{No end-to-end network validation.} We verify the \emph{intent
+structure}, not the downstream feasibility of the resulting configuration in
+a live RAN. Closed-loop assurance, conflict resolution among concurrent
+intents, and interactions with real optimization controllers remain outside
+scope.
+
+\textbf{Measurement.} Efficiency numbers are wall-clock timings on a single
+CPU-only machine with 3 repetitions; they are indicative rather than a
+rigorous benchmarking study. Paired bootstrap is computed over pooled
+predictions from a deterministic generator, so the confidence interval
+characterizes sampling variability over generated intents, not variability
+over real network traffic.

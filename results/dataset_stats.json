@@ -1,0 +1,32 @@
+{
+  "test_per_seed": 800,
+  "dev_per_seed": 160,
+  "seeds": 5,
+  "counts": {
+    "noise:reorder": 825,
+    "metric:bler": 467,
+    "violation:None": 2000,
+    "metric:handover_failure_rate": 468,
+    "violation:V1": 335,
+    "noise:synonym": 765,
+    "metric:prb_utilization": 407,
+    "violation:V4": 335,
+    "noise:unit_variant": 495,
+    "metric:rsrp": 484,
+    "metric:throughput": 446,
+    "violation:V3": 335,
+    "metric:coverage_probability": 455,
+    "metric:energy_consumption": 492,
+    "violation:V2": 335,
+    "metric:latency": 451,
+    "noise:clean": 505,
+    "noise:typo": 425,
+    "noise:colloquial": 495,
+    "noise:numeric_format": 490,
+    "violation:V5": 330,
+    "metric:None": 330,
+    "violation:V6": 330,
+    "valid": 2000,
+    "invalid": 2000
+  }
+}

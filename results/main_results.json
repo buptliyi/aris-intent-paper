@@ -1,0 +1,115 @@
+{
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "systems": {
+    "B1 Regex-only": {
+      "slot_f1": {
+        "mean": 0.8640617999011102,
+        "std": 0.0020991958501067652
+      },
+      "exact_match": {
+        "mean": 0.194,
+        "std": 0.00981866844332774
+      },
+      "verify_f1": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "unsafe_accept_rate": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "valid_and_correct": {
+        "mean": 0.1925,
+        "std": 0.01159202311936963
+      },
+      "reason_accuracy": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "B2 Keyword-BOW": {
+      "slot_f1": {
+        "mean": 0.9664998710163547,
+        "std": 0.0012743747560789013
+      },
+      "exact_match": {
+        "mean": 0.794,
+        "std": 0.008168154626352264
+      },
+      "verify_f1": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "unsafe_accept_rate": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "valid_and_correct": {
+        "mean": 0.748,
+        "std": 0.015949137907736576
+      },
+      "reason_accuracy": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "B3 IMKB-parse only": {
+      "slot_f1": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "exact_match": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "verify_f1": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "unsafe_accept_rate": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "valid_and_correct": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "reason_accuracy": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "Ours (IMKB + verify)": {
+      "slot_f1": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "exact_match": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "verify_f1": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "unsafe_accept_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "valid_and_correct": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "reason_accuracy": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    }
+  }
+}

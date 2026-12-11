@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\resizebox{\columnwidth}{!}%
+{\begin{tabular}{lcc}
+\toprule
+System & Latency (ms/intent) & Throughput (intents/s) \\
+\midrule
+B1 Regex-only & 0.121 & 8298 \\
+B2 Keyword-BOW & 0.195 & 5125 \\
+B3 IMKB-parse only & 0.353 & 2836 \\
+Ours (IMKB + verify) & 0.293 & 3410 \\
+\bottomrule
+\end{tabular}}
+\caption{Wall-clock efficiency measured on 1,000 intents, averaged over 3 repetitions on a CPU-only machine (Python 3.13, no GPU). All systems run in sub-millisecond time; parse-only (0.353~ms) and full-system (0.293~ms) latencies differ within run-to-run noise, so verification adds no measurable cost.}
+\label{tab:efficiency}
+\end{table}

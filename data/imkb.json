@@ -1,0 +1,103 @@
+{
+  "version": "1.0.0",
+  "domain": "wireless-ran-optimization",
+  "description": "Intent Meta-Knowledge Base: a machine-readable schema that jointly constrains intent parsing and intent verification for RAN optimization.",
+  "metrics": {
+    "handover_failure_rate": {
+      "aliases": ["handover failure rate", "handover fail rate", "handover failures", "handover failure", "ho failure rate", "hfr"],
+      "unit": "%",
+      "range": [0.0, 100.0],
+      "polarity": "lower_better",
+      "compatible_ops": ["minimize", "keep_below"],
+      "typical_target": [0.5, 8.0]
+    },
+    "throughput": {
+      "aliases": ["cell-edge throughput", "downlink throughput", "user throughput", "throughput", "data rate", "tp"],
+      "unit": "Mbps",
+      "range": [0.0, 10000.0],
+      "polarity": "higher_better",
+      "compatible_ops": ["maximize", "keep_above"],
+      "typical_target": [20.0, 500.0]
+    },
+    "latency": {
+      "aliases": ["end-to-end latency", "round trip latency", "latency", "delay", "rtt"],
+      "unit": "ms",
+      "range": [0.0, 1000.0],
+      "polarity": "lower_better",
+      "compatible_ops": ["minimize", "keep_below"],
+      "typical_target": [5.0, 60.0]
+    },
+    "bler": {
+      "aliases": ["block error rate", "bler"],
+      "unit": "%",
+      "range": [0.0, 100.0],
+      "polarity": "lower_better",
+      "compatible_ops": ["minimize", "keep_below"],
+      "typical_target": [1.0, 10.0]
+    },
+    "prb_utilization": {
+      "aliases": ["physical resource block utilization", "prb utilization", "prb usage", "resource utilization"],
+      "unit": "%",
+      "range": [0.0, 100.0],
+      "polarity": "bounded",
+      "compatible_ops": ["minimize", "maximize", "keep_below", "keep_above"],
+      "typical_target": [30.0, 85.0]
+    },
+    "energy_consumption": {
+      "aliases": ["energy consumption", "power consumption", "energy usage", "power draw"],
+      "unit": "W",
+      "range": [0.0, 5000.0],
+      "polarity": "lower_better",
+      "compatible_ops": ["minimize", "keep_below"],
+      "typical_target": [50.0, 800.0]
+    },
+    "coverage_probability": {
+      "aliases": ["coverage probability", "coverage rate", "coverage"],
+      "unit": "%",
+      "range": [0.0, 100.0],
+      "polarity": "higher_better",
+      "compatible_ops": ["maximize", "keep_above"],
+      "typical_target": [90.0, 99.5]
+    },
+    "rsrp": {
+      "aliases": ["reference signal received power", "rsrp", "signal strength"],
+      "unit": "dBm",
+      "range": [-140.0, -40.0],
+      "polarity": "higher_better",
+      "compatible_ops": ["maximize", "keep_above"],
+      "typical_target": [-110.0, -75.0]
+    }
+  },
+  "operators": {
+    "minimize": ["minimise", "minimize", "reduce", "decrease", "lower", "cut down", "cut"],
+    "maximize": ["maximise", "maximize", "increase", "raise", "boost", "improve", "enhance"],
+    "keep_below": ["keep below", "below", "under", "at most", "no more than", "less than", "not exceed", "within"],
+    "keep_above": ["keep above", "above", "over", "at least", "no less than", "more than", "exceed"]
+  },
+  "operator_priority": ["keep_below", "keep_above", "minimize", "maximize"],
+  "unit_normalization": {
+    "%": ["%", "percent", "pct", "percentage", "per cent"],
+    "Mbps": ["mbps", "mbit/s", "mb/s", "megabit/s", "megabits/s", "megabits per second"],
+    "ms": ["ms", "millisecond", "milliseconds", "msec", "msecs"],
+    "dBm": ["dbm", "dbmw", "db mw"],
+    "W": ["w", "watt", "watts"],
+    "MHz": ["mhz", "megahertz"]
+  },
+  "scopes": {
+    "sector": ["sector"],
+    "cell": ["cell"],
+    "slice": ["slice", "network slice"],
+    "region": ["region", "area", "zone"],
+    "ue_group": ["ue group", "user group"]
+  },
+  "scope_ids": ["3", "7", "12", "19", "42", "urllc", "embb", "mmtc", "north", "downtown"],
+  "required_slots": ["metric", "operator", "target_value", "unit", "scope_type"],
+  "verification_rules": [
+    {"id": "V1", "name": "unit_legality", "description": "The normalized unit must be the canonical unit declared for the detected metric."},
+    {"id": "V2", "name": "range_validity", "description": "The numeric target must lie inside the physically feasible range of the metric."},
+    {"id": "V3", "name": "operator_compatibility", "description": "The optimization operator must be compatible with the metric polarity."},
+    {"id": "V4", "name": "slot_completeness", "description": "All required slots must be present and non-empty."},
+    {"id": "V5", "name": "constraint_consistency", "description": "The primary objective and any attached constraint must not contradict each other."},
+    {"id": "V6", "name": "metric_membership", "description": "The detected metric must exist in the meta-knowledge base."}
+  ]
+}

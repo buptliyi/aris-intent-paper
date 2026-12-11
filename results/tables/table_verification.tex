@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\resizebox{\columnwidth}{!}%
+{\begin{tabular}{llc}
+\toprule
+Rule / class & Description & Recall \\
+\midrule
+V1 & Unit legality & 1.000 \\
+V2 & Physical range & 1.000 \\
+V3 & Operator compatibility & 1.000 \\
+V4 & Slot completeness & 1.000 \\
+V5 & Constraint consistency & 1.000 \\
+V6 & Metric membership & 1.000 \\
+\midrule
+\multicolumn{3}{l}{\textit{Unsafe-accept rate when one rule is disabled}} \\
+\midrule
+w/o V1 unit legality & -- & 0.168 \\
+w/o V2 range validity & -- & 0.168 \\
+w/o V3 operator compat. & -- & 0.168 \\
+w/o V5 constraint consist. & -- & 0.165 \\
+w/o verifier & -- & 1.000 \\
+\bottomrule
+\end{tabular}}
+\caption{Per-rule rejection recall on the six violation classes, and the unsafe-accept rate incurred by disabling one rule at a time. Each rule is necessary: removing any single rule lets roughly one violation class through.}
+\label{tab:verification}
+\end{table}

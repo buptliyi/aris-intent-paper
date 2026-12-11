@@ -1,0 +1,59 @@
+{
+  "note": "OOD expressions outside IMKB coverage; gold labels unchanged",
+  "n_per_seed": 200,
+  "seeds": 5,
+  "stress_types": [
+    "double_typo",
+    "unseen_unit"
+  ],
+  "systems": {
+    "B1 Regex-only": {
+      "double_typo": {
+        "exact_match": 0.0,
+        "reject_rate": 0.0,
+        "n": 100
+      },
+      "unseen_unit": {
+        "exact_match": 0.0,
+        "reject_rate": 0.0,
+        "n": 100
+      }
+    },
+    "B2 Keyword-BOW": {
+      "double_typo": {
+        "exact_match": 0.064,
+        "reject_rate": 0.0,
+        "n": 100
+      },
+      "unseen_unit": {
+        "exact_match": 0.0,
+        "reject_rate": 0.0,
+        "n": 100
+      }
+    },
+    "B3 IMKB-parse only": {
+      "double_typo": {
+        "exact_match": 0.412,
+        "reject_rate": 0.0,
+        "n": 100
+      },
+      "unseen_unit": {
+        "exact_match": 0.0,
+        "reject_rate": 0.0,
+        "n": 100
+      }
+    },
+    "Ours (IMKB + verify)": {
+      "double_typo": {
+        "exact_match": 0.412,
+        "reject_rate": 0.588,
+        "n": 100
+      },
+      "unseen_unit": {
+        "exact_match": 0.0,
+        "reject_rate": 1.0,
+        "n": 100
+      }
+    }
+  }
+}

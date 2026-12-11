@@ -1,0 +1,65 @@
+\section{Experimental Setup}
+\label{sec:setup}
+
+\subsection{Benchmark}
+\label{sec:benchmark}
+
+We construct \textbf{IMKB-Intent}, a deterministic synthetic benchmark. Given
+a pair $(\text{seed}, \text{split})$, a generator renders intents from the
+IMKB schema and emits gold annotations automatically; there is no manual
+labelling and no external corpus. Each test split contains 400 valid and 400
+invalid intents, and a dev split of 80\,+\,80 is used \emph{only} for a
+rule-coverage sanity check, never for fitting or tuning. We run 5 seeds
+($0 \ldots 4$), pooling 2{,}000 valid and 2{,}000 invalid test intents.
+
+Valid intents are rendered under seven surface-noise types: \texttt{clean},
+\texttt{synonym}, \texttt{unit\_variant}, \texttt{colloquial}, \texttt{typo},
+\texttt{reorder} and \texttt{numeric\_format}. Invalid intents instantiate six
+violation classes, one per rule: V1 illegal unit, V2 out-of-range target,
+V3 incompatible operator, V4 missing slot, V5 contradictory constraint, V6
+unknown metric. Because the renderer and the gold labels share one state,
+every label is exact by construction. Table~\ref{tab:dataset} summarizes the
+composition.
+
+\input{tables/table_dataset}
+
+\subsection{Systems compared}
+\label{sec:systems}
+
+\begin{itemize}
+\item \textbf{B1 Regex-only}: a rigid regular-expression slot extractor with
+      no synonym/unit grounding and no verifier; it accepts every intent.
+\item \textbf{B2 Keyword-BOW}: a bag-of-words keyword matcher that recovers
+      some paraphrases but still lacks unit normalization, typo recovery and
+      verification; it also accepts every intent.
+\item \textbf{B3 IMKB-parse only}: our IMKB-guided parser with all six rules
+      disabled, isolating the contribution of grounding.
+\item \textbf{Ours (IMKB + verify)}: the full system of
+      Sec.~\ref{sec:method}.
+\end{itemize}
+
+\subsection{Metrics}
+\label{sec:metrics}
+
+We report slot precision/recall/F1 over the five required slots, exact match
+(all slots and the constraint list must match gold), verification
+precision/recall/F1 for the accept/reject decision, and reason accuracy for
+the predicted reason codes. Two safety-oriented metrics are central:
+\textbf{unsafe-accept rate}, the fraction of \emph{invalid} intents wrongly
+accepted, and \textbf{valid-and-correct} (V\&C), the fraction of \emph{valid}
+intents accepted with a fully correct parse. We additionally compute
+per-noise robustness, per-violation rejection recall, and a paired bootstrap
+95\% confidence interval for the V\&C difference between our system and B2
+over the pooled test predictions (2{,}000 resamples, seed 2026).
+
+\subsection{Implementation and reproducibility}
+\label{sec:repro}
+
+Everything is implemented in pure Python 3.13 on a CPU-only machine; no GPU,
+no model weights, no paid API and no training step are required.
+\texttt{src/run\_experiments.py} writes all aggregates and all per-seed
+per-sample predictions to \texttt{results/*.json} and
+\texttt{results/raw/seed*.json}. \texttt{src/make\_figures.py} then renders
+\emph{every} table and figure directly from those JSON files. No number in
+this paper is typed by hand. Efficiency is measured as wall-clock time over
+1{,}000 intents averaged over 3 repetitions.

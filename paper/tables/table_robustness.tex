@@ -1,0 +1,15 @@
+\begin{table*}[t]
+\centering
+\resizebox{\textwidth}{!}%
+{\begin{tabular}{lccccccc}
+\toprule
+Noise type & clean & colloquial & numeric-format & reorder & synonym & typo & unit-variant \\
+\midrule
+B1 Regex-only & 0.307 & 0.311 & 0.324 & 0.312 & 0.050 & 0.000 & 0.026 \\
+B2 Keyword-BOW & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 0.101 & 0.107 \\
+Ours (IMKB + verify) & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 \\
+\bottomrule
+\end{tabular}}
+\caption{Exact-match accuracy by surface-noise type (mean over 5 seeds). Knowledge-base grounding is what recovers synonyms, unit aliases and typos.}
+\label{tab:robustness}
+\end{table*}

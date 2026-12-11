@@ -1,0 +1,245 @@
+{
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "ablations": {
+    "Full": {
+      "slot_f1": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "exact_match": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "verify_f1": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "unsafe_accept_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "valid_and_correct": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "reason_accuracy": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "w/o synonym grounding": {
+      "slot_f1": {
+        "mean": 0.9823627582664657,
+        "std": 0.0004817138026825613
+      },
+      "exact_match": {
+        "mean": 0.834,
+        "std": 0.00445463242030138
+      },
+      "verify_f1": {
+        "mean": 0.9420669819595322,
+        "std": 0.002132194023544122
+      },
+      "unsafe_accept_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "valid_and_correct": {
+        "mean": 0.877,
+        "std": 0.004808846015417824
+      },
+      "reason_accuracy": {
+        "mean": 0.9385,
+        "std": 0.004541475531146217
+      }
+    },
+    "w/o unit normalization": {
+      "slot_f1": {
+        "mean": 0.9805283793857548,
+        "std": 0.0006776337777604005
+      },
+      "exact_match": {
+        "mean": 0.9067500000000001,
+        "std": 0.0032596012026012934
+      },
+      "verify_f1": {
+        "mean": 0.9526139209013804,
+        "std": 0.0027072542213981664
+      },
+      "unsafe_accept_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "valid_and_correct": {
+        "mean": 0.9005,
+        "std": 0.0059686681931566754
+      },
+      "reason_accuracy": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "w/o fuzzy grounding": {
+      "slot_f1": {
+        "mean": 0.9899286617760179,
+        "std": 0.0005595605377945706
+      },
+      "exact_match": {
+        "mean": 0.9045,
+        "std": 0.005273755777432223
+      },
+      "verify_f1": {
+        "mean": 0.9407534421651805,
+        "std": 0.004822330077653299
+      },
+      "unsafe_accept_rate": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "valid_and_correct": {
+        "mean": 0.874,
+        "std": 0.010839741694339374
+      },
+      "reason_accuracy": {
+        "mean": 0.9349999999999999,
+        "std": 0.004677071733467386
+      }
+    },
+    "w/o V1 unit legality": {
+      "slot_f1": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "exact_match": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "verify_f1": {
+        "mean": 0.9085948158253752,
+        "std": 0.0
+      },
+      "unsafe_accept_rate": {
+        "mean": 0.1675,
+        "std": 0.0
+      },
+      "valid_and_correct": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "reason_accuracy": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "w/o V2 range validity": {
+      "slot_f1": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "exact_match": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "verify_f1": {
+        "mean": 0.9085948158253752,
+        "std": 0.0
+      },
+      "unsafe_accept_rate": {
+        "mean": 0.1675,
+        "std": 0.0
+      },
+      "valid_and_correct": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "reason_accuracy": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "w/o V3 operator compat.": {
+      "slot_f1": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "exact_match": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "verify_f1": {
+        "mean": 0.9085948158253752,
+        "std": 0.0
+      },
+      "unsafe_accept_rate": {
+        "mean": 0.1675,
+        "std": 0.0
+      },
+      "valid_and_correct": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "reason_accuracy": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "w/o V5 constraint consist.": {
+      "slot_f1": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "exact_match": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "verify_f1": {
+        "mean": 0.9100817438692098,
+        "std": 0.0
+      },
+      "unsafe_accept_rate": {
+        "mean": 0.165,
+        "std": 0.0
+      },
+      "valid_and_correct": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "reason_accuracy": {
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "w/o verifier": {
+      "slot_f1": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "exact_match": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "verify_f1": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "unsafe_accept_rate": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "valid_and_correct": {
+        "mean": 1.0,
+        "std": 0.0
+      },
+      "reason_accuracy": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\resizebox{\textwidth}{!}%
+{\begin{tabular}{lccccc}
+\toprule
+Variant & Slot F1 & Exact & Ver. F1 & Unsafe$\downarrow$ & V\&C$\uparrow$ \\
+\midrule
+Full & 1.000$\pm$0.000 & 1.000$\pm$0.000 & 1.000$\pm$0.000 & 0.000$\pm$0.000 & 1.000$\pm$0.000 \\
+w/o synonym grounding & 0.982$\pm$0.000 & 0.834$\pm$0.004 & 0.942$\pm$0.002 & 0.000$\pm$0.000 & 0.877$\pm$0.005 \\
+w/o unit normalization & 0.981$\pm$0.001 & 0.907$\pm$0.003 & 0.953$\pm$0.003 & 0.000$\pm$0.000 & 0.900$\pm$0.006 \\
+w/o fuzzy grounding & 0.990$\pm$0.001 & 0.904$\pm$0.005 & 0.941$\pm$0.005 & 0.000$\pm$0.000 & 0.874$\pm$0.011 \\
+w/o V1 unit legality & 1.000$\pm$0.000 & 1.000$\pm$0.000 & 0.909$\pm$0.000 & 0.168$\pm$0.000 & 1.000$\pm$0.000 \\
+w/o V2 range validity & 1.000$\pm$0.000 & 1.000$\pm$0.000 & 0.909$\pm$0.000 & 0.168$\pm$0.000 & 1.000$\pm$0.000 \\
+w/o V3 operator compat. & 1.000$\pm$0.000 & 1.000$\pm$0.000 & 0.909$\pm$0.000 & 0.168$\pm$0.000 & 1.000$\pm$0.000 \\
+w/o V5 constraint consist. & 1.000$\pm$0.000 & 1.000$\pm$0.000 & 0.910$\pm$0.000 & 0.165$\pm$0.000 & 1.000$\pm$0.000 \\
+w/o verifier & 1.000$\pm$0.000 & 1.000$\pm$0.000 & 0.000$\pm$0.000 & 1.000$\pm$0.000 & 1.000$\pm$0.000 \\
+\bottomrule
+\end{tabular}}
+\caption{Ablation over parser components (top) and verification rules (bottom). Removing any grounding component lowers parsing accuracy; removing a rule lets the corresponding violation class through; removing the verifier restores the 100\% unsafe-accept rate of the baselines.}
+\label{tab:ablation}
+\end{table*}

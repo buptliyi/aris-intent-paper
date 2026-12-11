@@ -1,0 +1,140 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Main comparison}
+\label{sec:main}
+
+Table~\ref{tab:main} reports mean $\pm$ std over 5 seeds. The two
+ungrounded baselines behave as expected: B1 reaches only 0.864 slot F1 and
+0.194 exact match, while B2 improves to 0.966 / 0.794. Crucially, \emph{both
+accept 100\% of invalid intents} (verification F1 $=$ 0.000, unsafe-accept
+rate $=$ 1.000), so their V\&C is capped at 0.193 and 0.748 respectively.
+Adding IMKB grounding alone (B3) fixes parsing completely (1.000 slot F1,
+1.000 exact match, 1.000 V\&C) but leaves the unsafe-accept rate at 1.000:
+perfect parses of illegal intents are still silently enacted. Only the full
+system closes both gaps, attaining 1.000 verification F1, a 0.000
+unsafe-accept rate and 1.000 reason accuracy.
+
+\input{tables/table_main}
+
+The paired bootstrap on the pooled 4{,}000 test intents gives a V\&C gain of
+\textbf{0.252} for Ours over B2 Keyword-BOW, with a 95\% CI of
+$[0.233,\,0.272]$ --- the interval excludes zero. An error analysis over the
+same pool records \textbf{0 false rejects} and \textbf{0 unsafe accepts},
+i.e.\ the system neither refuses a valid intent nor admits an invalid one
+inside the declared knowledge world. Seed variance is near zero because the
+pipeline is deterministic.
+
+\subsection{Robustness to surface noise}
+\label{sec:robustness}
+
+Table~\ref{tab:robustness} and Figure~\ref{fig:robust} break exact-match down
+by noise type. B1 collapses on \texttt{synonym} (0.050), \texttt{typo}
+(0.000) and \texttt{unit\_variant} (0.026). B2 is robust to lexical
+paraphrase (1.000 on five of seven types) but fails on \texttt{typo}
+(0.101) and \texttt{unit\_variant} (0.107). Our system maintains 1.000 on all
+seven types, confirming that alias grounding, unit normalization and bounded
+fuzzy matching are the mechanisms responsible.
+
+\input{tables/table_robustness}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_robustness.png}
+\caption{Exact-match accuracy by surface-noise type. The two baselines
+degrade on typos and unit variants; IMKB grounding removes the gap.}
+\label{fig:robust}
+\end{figure}
+
+\subsection{Ablation}
+\label{sec:ablation}
+
+Table~\ref{tab:ablation} and Figure~\ref{fig:abl} separate parser components
+from verification rules. Removing synonym grounding, unit normalization or
+fuzzy grounding lowers exact match to 0.834, 0.907 and 0.905 and V\&C to
+0.877, 0.900 and 0.874, respectively --- each grounding component is
+necessary. Disabling any single rule (V1, V2, V3 or V5) leaves parsing intact
+but drops verification F1 to $\approx$0.909 and lets roughly one sixth of
+invalid intents through (unsafe-accept rate 0.165--0.168). Disabling the whole
+verifier restores the 1.000 unsafe-accept rate of the baselines.
+
+\input{tables/table_ablation}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_ablation.png}
+\caption{Ablation: valid-and-correct (left), verification F1 (middle) and
+unsafe-accept rate (right) for each variant. Rule removals raise unsafe
+accepts without affecting parse accuracy.}
+\label{fig:abl}
+\end{figure}
+
+\subsection{Verification rules}
+\label{sec:verif}
+
+Table~\ref{tab:verification} shows per-rule rejection recall of 1.000 for all
+six violation classes ($n=67,67,67,67,66,66$ pooled over seeds), together
+with the unsafe-accept rate incurred by disabling one rule at a time. Every
+rule is necessary, and each covers a distinct failure mode.
+
+\input{tables/table_verification}
+
+\subsection{Out-of-distribution stress test}
+\label{sec:stress}
+
+Perfect in-distribution scores risk being an artifact of a closed synthetic
+world. We therefore construct an OOD stress set of 200 intents per seed whose
+gold labels are unchanged but whose surface expressions fall \emph{outside}
+IMKB coverage: \texttt{double\_typo} (two simultaneous character errors in a
+metric alias) and \texttt{unseen\_unit} (a unit string absent from the
+normalization table). Table~\ref{tab:stress} and Figure~\ref{fig:ood} show the
+result. Parsing accuracy drops to 0.412 for double typos and 0.000 for unseen
+units, but the full system does \emph{not} silently emit those wrong tuples:
+it rejects 58.8\% of double-typo and 100\% of unseen-unit intents, whereas
+B1/B2/B3 reject none. This is the intended fail-closed trade-off --- a closed
+knowledge base exchanges coverage for safety, and refusal with a reason code
+is preferable to a plausible but wrong configuration command.
+
+\input{tables/table_stress}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_ood.png}
+\caption{OOD stress test. Left: exact-match accuracy collapses under coverage
+gaps. Right: only the full system rejects the ungroundable intents instead of
+acting on them.}
+\label{fig:ood}
+\end{figure}
+
+\subsection{Efficiency}
+\label{sec:eff}
+
+Table~\ref{tab:efficiency} and Figure~\ref{fig:eff} report wall-clock cost.
+All four systems run in sub-millisecond time on CPU; the full system processes
+roughly 3{,}410 intents/s at 0.293 ms/intent. The parse-only variant measures
+0.353 ms, so the verifier's overhead is within run-to-run noise on this
+machine --- symbolic verification is effectively free relative to parsing.
+
+\input{tables/table_efficiency}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig5_efficiency.png}
+\caption{Latency versus valid-and-correct. The full system sits at the
+favourable corner: top accuracy with sub-millisecond latency.}
+\label{fig:eff}
+\end{figure}
+
+\subsection{Reading the numbers honestly}
+\label{sec:honest}
+
+The 1.000 in-distribution scores should \emph{not} be read as evidence of
+general language understanding. The benchmark is generated from the same
+schema the system consumes, so a fully grounded, deterministic pipeline can
+saturate it by construction. What the experiments do establish is
+(i) an internal-consistency result: parsing and verification agree because
+they share one source of truth; (ii) an attribution result: ablations isolate
+exactly which grounding component or rule produces each gain; and (iii) a
+safety result: under coverage gaps the system degrades by refusing rather than
+by hallucinating. The OOD stress test in Sec.~\ref{sec:stress} is therefore an
+essential part of the evaluation, not an appendix.

@@ -1,0 +1,8 @@
+{
+  "metric": "valid_and_correct",
+  "ours_vs": "B2 Keyword-BOW",
+  "mean": 0.2516465,
+  "ci_low": 0.23299999999999998,
+  "ci_high": 0.27149999999999996,
+  "n_bootstrap": 2000
+}

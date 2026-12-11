@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\resizebox{\columnwidth}{!}%
+{\begin{tabular}{lccccc}
+\toprule
+Split & Valid & Invalid & Noise types & Violation classes & Metrics \\
+\midrule
+Test (per seed) & 400 & 400 & 7 & 6 & 8 \\
+Dev (per seed) & 80 & 80 & 7 & 6 & 8 \\
+Pooled over 5 seeds & 2000 & 2000 & -- & -- & -- \\
+\bottomrule
+\end{tabular}}
+\caption{Benchmark composition. All samples are generated deterministically from (seed, split) with machine-generated gold annotations; no manual labelling and no external corpus are involved.}
+\label{tab:dataset}
+\end{table}

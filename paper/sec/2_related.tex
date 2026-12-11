@@ -1,0 +1,43 @@
+\section{Related Work}
+\label{sec:related}
+
+\textbf{Intent-based networking.} RFC~9315 defines the concepts and terminology
+of IBN, including the lifecycle of intent translation, validation and
+assurance \cite{clemm2022rfc9315}. 3GPP TS~28.312 specifies intent-driven
+management services for mobile networks and motivates the RAN-specific setting
+of this work \cite{3gpp28312}. These documents define \emph{what} must be
+validated but leave the mechanism open; our IMKB can be viewed as one concrete,
+machine-readable instantiation of such a validation contract.
+
+\textbf{Semantic parsing.} Mapping natural language to logical form has a long
+history, from probabilistic categorial grammars \cite{zettlemoyer2005learning}
+and question-answer supervision over Freebase \cite{berant2013semantic} to
+neural sequence-to-sequence models with attention
+\cite{dong2016language} and overnight grammar induction
+\cite{wang2015building}. Transformer-based pre-training
+\cite{vaswani2017attention,devlin2019bert}, instruction tuning
+\cite{ouyang2022training} and parameter-efficient adaptation
+\cite{hu2022lora} have since made learned parsers broadly accessible, and
+extractive benchmarks such as SQuAD \cite{rajpurkar2016squad} popularized
+slot-style evaluation. Our slot F1 / exact-match metrics follow this tradition,
+but we deliberately add \emph{verification} metrics because parse correctness
+alone does not imply admissibility.
+
+\textbf{Knowledge bases and validation.} Knowledge graphs provide a structured
+substrate for entities, relations and constraints
+\cite{hogan2021knowledge,nickel2016review}. We share the motivation that
+symbolic structure improves auditability, but differ in two respects: our KB
+is a small, domain-specific \emph{schema} rather than a large instance graph,
+and it is consumed simultaneously by the parser (as a lexicon) and by the
+verifier (as a constraint set). To our knowledge, the explicit framing of
+parsing and verification as two projections of one meta-knowledge base, and the
+evaluation of the resulting fail-closed behaviour under coverage gaps, has not
+been reported for RAN intents.
+
+\textbf{Position of this work.} We do not compete with large learned parsers on
+open-domain language understanding. Instead we study a closed, safety-critical
+domain where (i) the vocabulary is finite and standardized, (ii) a wrong
+structured output is costlier than a refusal, and (iii) decisions must be
+explainable. Our system is training-free and CPU-only by construction, which
+also makes the complete experimental record reproducible without specialized
+hardware or paid API access.

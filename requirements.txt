@@ -1,0 +1,5 @@
+# Core experiments (src/run_experiments.py) need ONLY the Python standard library.
+# These packages are required for figures, tables and the standalone PDF fallback.
+numpy>=2.0
+matplotlib>=3.9
+reportlab>=4.0

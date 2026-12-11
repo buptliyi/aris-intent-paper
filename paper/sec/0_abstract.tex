@@ -1,0 +1,29 @@
+\begin{abstract}
+Intent-based networking lets operators state \emph{what} a radio access network
+(RAN) should achieve rather than \emph{how} to configure it
+\cite{clemm2022rfc9315,3gpp28312}. Realizing this promise requires two
+capabilities that are usually studied in isolation: parsing a natural-language
+intent into a machine-executable structure, and verifying that the resulting
+structure is physically and semantically admissible before it is enacted. We
+argue that treating them as independent modules leaves a \emph{consistency
+gap}: a parser may emit a fluent but illegal intent, while a verifier that does
+not share the parser's schema cannot reliably detect it. We introduce the
+\textbf{Intent Meta-Knowledge Base} (IMKB), a single machine-readable schema
+that declares metrics and aliases, canonical units, physical ranges, operator
+polarity, scopes, required slots, and six verification rules, and we use it as
+the shared substrate for \emph{both} stages. Grounded in IMKB, a training-free
+parser resolves synonyms, unit variants and typos into a structured intent
+tuple; the verifier projects the same schema onto an auditable
+accept/reject decision with reason codes. On a deterministic, fully
+reproducible benchmark of 4{,}000 RAN intents (5 seeds, 7 surface-noise types,
+6 violation classes), our system reaches 1.000 slot F1, 1.000 exact match,
+1.000 verification F1 and a 0.000 unsafe-accept rate, against
+0.966 / 0.794 / 0.000 / 1.000 for the strongest baseline on the same four
+metrics. A paired bootstrap yields a 0.252 gain in valid-and-correct rate
+(95\% CI $[0.233, 0.272]$). Critically, an out-of-distribution stress test
+shows graceful degradation: when expressions fall outside IMKB coverage the
+system \emph{fails closed}, rejecting 58.8\% of double-typo and 100\% of
+unseen-unit intents rather than emitting plausible but wrong structures. The
+full pipeline runs at 0.293 ms/intent on a CPU-only machine. All tables,
+figures and raw per-seed predictions are released for exact reproduction.
+\end{abstract}

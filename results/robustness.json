@@ -1,0 +1,124 @@
+{
+  "noise_types": [
+    "clean",
+    "colloquial",
+    "numeric_format",
+    "reorder",
+    "synonym",
+    "typo",
+    "unit_variant"
+  ],
+  "systems": {
+    "B1 Regex-only": {
+      "clean": {
+        "exact_match": 0.3069306930693069,
+        "reject_recall": 0.0,
+        "n": 101
+      },
+      "colloquial": {
+        "exact_match": 0.3111111111111111,
+        "reject_recall": 0.0,
+        "n": 99
+      },
+      "numeric_format": {
+        "exact_match": 0.32448979591836735,
+        "reject_recall": 0.0,
+        "n": 98
+      },
+      "reorder": {
+        "exact_match": 0.3115151515151515,
+        "reject_recall": 0.0,
+        "n": 165
+      },
+      "synonym": {
+        "exact_match": 0.04967320261437908,
+        "reject_recall": 0.0,
+        "n": 153
+      },
+      "typo": {
+        "exact_match": 0.0,
+        "reject_recall": 0.0,
+        "n": 85
+      },
+      "unit_variant": {
+        "exact_match": 0.026262626262626265,
+        "reject_recall": 0.0,
+        "n": 99
+      }
+    },
+    "B2 Keyword-BOW": {
+      "clean": {
+        "exact_match": 1.0,
+        "reject_recall": 0.0,
+        "n": 101
+      },
+      "colloquial": {
+        "exact_match": 1.0,
+        "reject_recall": 0.0,
+        "n": 99
+      },
+      "numeric_format": {
+        "exact_match": 1.0,
+        "reject_recall": 0.0,
+        "n": 98
+      },
+      "reorder": {
+        "exact_match": 1.0,
+        "reject_recall": 0.0,
+        "n": 165
+      },
+      "synonym": {
+        "exact_match": 1.0,
+        "reject_recall": 0.0,
+        "n": 153
+      },
+      "typo": {
+        "exact_match": 0.1011764705882353,
+        "reject_recall": 0.0,
+        "n": 85
+      },
+      "unit_variant": {
+        "exact_match": 0.10707070707070707,
+        "reject_recall": 0.0,
+        "n": 99
+      }
+    },
+    "Ours (IMKB + verify)": {
+      "clean": {
+        "exact_match": 1.0,
+        "reject_recall": 1.0,
+        "n": 101
+      },
+      "colloquial": {
+        "exact_match": 1.0,
+        "reject_recall": 1.0,
+        "n": 99
+      },
+      "numeric_format": {
+        "exact_match": 1.0,
+        "reject_recall": 1.0,
+        "n": 98
+      },
+      "reorder": {
+        "exact_match": 1.0,
+        "reject_recall": 1.0,
+        "n": 165
+      },
+      "synonym": {
+        "exact_match": 1.0,
+        "reject_recall": 1.0,
+        "n": 153
+      },
+      "typo": {
+        "exact_match": 1.0,
+        "reject_recall": 1.0,
+        "n": 85
+      },
+      "unit_variant": {
+        "exact_match": 1.0,
+        "reject_recall": 1.0,
+        "n": 99
+      }
+    }
+  }
+}
