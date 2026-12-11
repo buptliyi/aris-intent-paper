@@ -1,0 +1,8 @@
+# Keep binary artifacts byte-exact on Windows (core.autocrlf=true would
+# otherwise rewrite CRLF/LF sequences inside PDFs and PNGs).
+* text=auto
+*.pdf binary
+*.png binary
+*.zip binary
+*.pfb binary
+*.tfm binary
