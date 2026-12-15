@@ -29,3 +29,10 @@ Thumbs.db
 
 # Keep generated results and figures under version control:
 # !results/
+
+# ARIS runtime artifacts — NEVER publish these.
+# The session transcript contains the full ModelScope API key; the scratch
+# directory holds literature dumps and pilot scripts that read ~/.config/aris.
+.claude/
+.s-tmp/
+*.bak-*

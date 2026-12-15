@@ -1,0 +1,78 @@
+{
+  "run_id": "imkb-ran-intents-20261215",
+  "executor_model": "Qwen/Qwen3.8-27B",
+  "executor_family": "qwen",
+  "policy": {
+    "provisional_advances": false
+  },
+  "created": "2026-12-15T05:27:01Z",
+  "updated": "2026-12-15T05:40:00Z",
+  "gates": {},
+  "phases": [
+    {
+      "phase": "research-lit",
+      "status": "done",
+      "artifact": "idea-stage/IDEA_REPORT.md#literature-landscape",
+      "verdict_id": null,
+      "reviewer": null,
+      "reviewer_family": null,
+      "review_independence": null,
+      "acceptance_status": null,
+      "executor_model": "Qwen/Qwen3.8-27B",
+      "executor_family": "qwen",
+      "updated": "2026-12-15T05:34:59Z"
+    },
+    {
+      "phase": "idea-creator",
+      "status": "running",
+      "artifact": null,
+      "verdict_id": null,
+      "reviewer": null,
+      "reviewer_family": null,
+      "review_independence": null,
+      "acceptance_status": null,
+      "executor_model": "Qwen/Qwen3.8-27B",
+      "executor_family": "qwen",
+      "updated": "2026-12-15T05:40:00Z"
+    },
+    {
+      "phase": "novelty-check",
+      "status": "pending",
+      "artifact": null,
+      "verdict_id": null,
+      "reviewer": null,
+      "reviewer_family": null,
+      "review_independence": null,
+      "acceptance_status": null,
+      "executor_model": "Qwen/Qwen3.8-27B",
+      "executor_family": "qwen",
+      "updated": "2026-12-15T05:27:01Z"
+    },
+    {
+      "phase": "research-review",
+      "status": "pending",
+      "artifact": null,
+      "verdict_id": null,
+      "reviewer": null,
+      "reviewer_family": null,
+      "review_independence": null,
+      "acceptance_status": null,
+      "executor_model": "Qwen/Qwen3.8-27B",
+      "executor_family": "qwen",
+      "updated": "2026-12-15T05:27:01Z"
+    },
+    {
+      "phase": "research-refine-pipeline",
+      "status": "pending",
+      "artifact": null,
+      "verdict_id": null,
+      "reviewer": null,
+      "reviewer_family": null,
+      "review_independence": null,
+      "acceptance_status": null,
+      "executor_model": "Qwen/Qwen3.8-27B",
+      "executor_family": "qwen",
+      "updated": "2026-12-15T05:27:01Z"
+    }
+  ]
+}
