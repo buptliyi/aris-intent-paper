@@ -68,6 +68,8 @@ SSH 方式：`git@github.com:<你的用户名>/aris-intent-paper.git`。
 | 登录窗口被取消 / 认证失败 | 用 Personal Access Token 代替密码，见步骤 2 |
 | 提示 `Author identity unknown` | 本仓库已设置 `git config user.name "Anonymous"` / `user.email "anonymous@submission.org"` |
 | 链接 404 | 仓库是 Private 或用户名拼错；Settings → General → Danger Zone 改为 Public |
+| 浏览器显示 `ERR_CONNECTION_TIMED_OUT` / "github.com 响应时间太长" | 多为偶发或直连偏慢。实测 `curl https://github.com/` 与 `git ls-remote` 均可达：先**刷新重试**、换 Firefox 再试，或换网络（如手机热点）。命令行验证：`curl -s -o /dev/null -w "%{http_code}" https://github.com/` 应返回 200；`git ls-remote https://github.com/octocat/Hello-World.git HEAD` 能返回 commit 即说明推送通道正常，问题只在浏览器网页 |
+| `git push` 报连接超时 | 可临时给本仓库设代理：`git config --local http.proxy http://127.0.0.1:50339`；不用时 `git config --local --unset http.proxy` |
 
 ## 最终应交给导师的两个东西
 
