@@ -72,6 +72,7 @@ SSH 方式：`git@github.com:<你的用户名>/aris-intent-paper.git`。
 | `git push` 报连接超时 | 可临时给本仓库设代理：`git config --local http.proxy http://127.0.0.1:50339`；不用时 `git config --local --unset http.proxy` |
 | `'git' 不是内部或外部命令` | Git 只装在便携版 Git Bash 里、没进 `cmd.exe` 的 PATH；`push.cmd` 已自动把 PortableGit 的 `mingw64\bin`、`usr\bin`、`cmd` 加进 PATH |
 | `schannel: failed to receive handshake` / `CONNECT tunnel failed 502` | 自动代理检测不稳定。脚本用 `git -c http.proxy=` 强制直连（实测稳定）；仍失败才考虑上面那条代理设置 |
+| `Empty reply from server` / 时好时坏 / `Could not connect to github.com:443` | 网络对 github.com 的 HTTPS 间歇性阻断，非脚本或账号问题。脚本先做最多 10 次连通性探测再 push；仍频繁失败就换网络（手机热点）或稍后重试 |
 
 ## 最终应交给导师的两个东西
 
