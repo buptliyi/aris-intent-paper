@@ -40,7 +40,9 @@
 **为什么采信 4.5 而不是 8.4**：副审没有遵守规定的 1–10 量表与分节格式（多出
 `## 4. Contributions` 节、Recommendation 未使用规定选项、Reproducibility 给 5.0 视为满分、
 Overall 4.2 却写"推荐接受"，明显按 5 分制理解），且其评语只有泛泛三条弱点、
-未引用任何章节/表格/数值。主审则逐条引用 Sec. 3.1、4.1、4.2、5.5、5.6、6 与
+未引用任何章节/表格/数值。更硬的证据是 API `usage`：主审 `prompt_tokens=7737`（完整读到了
+29,888 字符输入），副审 `prompt_tokens=2048` —— **输入被截断**，它只看到了论文的很小一部分，
+这直接解释了它的泛泛而谈与量表错乱。主审则逐条引用 Sec. 3.1、4.1、4.2、5.5、5.6、6 与
 `tab:main`、`tab:stress`、`tab:ablation` 等具体证据，并给出可执行的 Action。
 按"证据充分且遵循量表者优先"的原则，以主审为准；副审折算值仅作为**宽松上界参考**，
 故合理区间为 **4.5–8.4，中位可信值 4.5–5.0**。
@@ -96,5 +98,7 @@ OOD + 可复现」，也都把「合成语料 / 缺真实世界验证 / 缺规�
 - 调用脚本：`D:\ARIS\ai_review.py`（凭据从用户级 ARIS 配置读取，未写入仓库）
 - 原始响应：`review-stage/ai_review_raw_executor.json`、`review-stage/ai_review_raw_reviewer.json`
   （含 `input_chars`、`elapsed_s`、`usage`、`finish`，无 API Key）
+- `usage` 关键差异：主审 `prompt_tokens=7737 / completion_tokens=7967`（含 6482 reasoning tokens），
+  副审 `prompt_tokens=2048 / completion_tokens=644`（输入被截断）
 - 论文与结果输入材料在 `.s-tmp/ai-review/`（已 gitignore），可复核审稿人实际看到的内容
 - 论文 PDF：`submit/IMKB-Intent-CVPR2026.pdf` · 仓库：https://github.com/buptliyi/aris-intent-paper
