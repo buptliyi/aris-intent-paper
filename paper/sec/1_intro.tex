@@ -52,6 +52,7 @@ Our contributions are:
       reported number is generated from public code and stored as plain JSON;
       tables and figures are rendered directly from those JSON files, so the
       paper and the raw results cannot diverge.
+\item A reviewer-driven generalization probe: an LLM-authored held-out set with independently audited gold labels, a learned (LLM zero-shot) parsing baseline on the same texts, and an expanded OOD suite that quantifies both the refusal cost on valid intents and the safety leakage on invalid ones.
 \item An empirical study including baselines, component and rule ablations,
       noise robustness, per-rule verification recall, a paired bootstrap
       significance test, error analysis, wall-clock efficiency, and an
@@ -64,3 +65,6 @@ do \emph{not} claim human-level intent understanding; the in-distribution
 scores should be read as evidence of internal consistency between parsing and
 verification, and the out-of-distribution stress test is included precisely to
 characterize the resulting coverage--safety trade-off (Sec.~\ref{sec:stress}).
+Secs.~\ref{sec:heldout}--\ref{sec:oodx} add an independently authored
+held-out set, a learned baseline, and a quantified refusal-cost analysis to
+test how far that conclusion extends.

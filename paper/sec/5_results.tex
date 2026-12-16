@@ -106,6 +106,69 @@ acting on them.}
 \label{fig:ood}
 \end{figure}
 
+\subsection{Held-out evaluation beyond the template generator}
+\label{sec:heldout}
+
+The main benchmark is rendered from the same schema the system consumes, so
+its saturated scores cannot establish generalization. To probe that boundary
+we built a \emph{separate held-out set} whose text has no shared code path
+with the template renderer of Sec.~\ref{sec:setup}: the intents are authored
+by an independent general-purpose LLM (the free Qwen model used as the ARIS
+Executor), which was given only the public schema (metric names, units, ranges,
+compatible operators, scopes) and asked to write varied operator-style
+requests and label them. The model never sees \texttt{parser.py},
+\texttt{verifier.py} or \texttt{corpus.py}. Each proposed gold label is then
+passed through an independent rule-based consistency check (unit legality,
+range feasibility, operator polarity, required-slot completeness); labels
+failing that check are discarded. A second, independent annotation pass audits
+the retained labels, giving an agreement of
+\textbf{1.000} between authoring and audit passes. Of 40 authored intents, \textbf{27} were retained; we
+report this filtering explicitly rather than hiding it.
+
+On exactly the same texts we also run an \textbf{LLM zero-shot parsing
+baseline}: the model is asked to produce the structured tuple and a
+validity judgement using only language understanding, without access to the
+IMKB indexes, the parser or the verifier. Table~\ref{tab:heldout} and
+Figure~\ref{fig:generalization} compare it with the full system. The
+zero-shot baseline is a genuinely learned comparator, so this experiment
+directly addresses the absence of a learned baseline in the main comparison;
+the held-out texts are the external-style test set that the main benchmark
+lacks. Both are deliberately small-scale, and we treat the outcome as a
+boundary probe rather than as a claim of real-world generalization.
+
+\input{tables/table_heldout}
+
+On this independently authored set the system is \emph{no longer saturated}: slot F1 0.934, exact match 0.481, verification F1 0.522, unsafe-accept rate 0.143 and V\&C 0.500. The LLM zero-shot baseline on the identical texts reaches 0.792 / 0.000 / 0.833 / 0.286 / 0.000 on the same five metrics: it recovers some slots but produces no fully correct structure and admits more invalid intents. The drop from 1.000 to 0.481 exact match is itself the generalization evidence the closed-world benchmark could not provide, while the 0.500 vs.\ 0.000 V\&C gap shows the shared schema still adds value on text it was not templated from. A paired bootstrap over the 20 gold-valid held-out intents gives a V\&C gain of \textbf{0.497} for Ours over the LLM baseline (95\% CI $[0.300,\,0.700]$, 2{,}000 resamples); the interval excludes zero, but its width reflects the small sample.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig6_generalization.png}
+\caption{LLM-authored held-out set: the training-free IMKB system against an
+LLM zero-shot parsing baseline on identical texts.}
+\label{fig:generalization}
+\end{figure}
+
+\subsection{Expanded OOD and the cost of failing closed}
+\label{sec:oodx}
+
+The original stress test covers only two coverage gaps and reports rejection
+rates without separating valid from invalid intents, so the operational cost
+of refusing is unquantified. We therefore extend the OOD suite with three
+surface phenomena --- \texttt{paraphrase} (reworded request),
+\texttt{negation} (a leading contrastive/negating phrase) and
+\texttt{multi\_intent} (two objectives joined in one utterance) --- and
+construct \emph{valid and invalid subsets separately}, keeping gold labels
+unchanged. Table~\ref{tab:oodx} reports, for each phenomenon, the valid
+false-reject rate (legitimate intents refused), the invalid unsafe-accept rate
+(illegal intents admitted) and valid-and-correct rate. This turns
+fail-closed behaviour from a qualitative observation into a measured
+coverage--safety trade-off, and makes explicit where the symbolic parser's
+compositional limits lie.
+
+\input{tables/table_ood_expanded}
+
+No illegal intent is admitted in any of the three subsets (unsafe-accept 0.000 throughout). Legitimate paraphrases and multi-intent utterances are refused 20\% of the time, whereas the contrastive prefix costs nothing (V\&C 1.000); the \texttt{negation} label here denotes a leading contrastive phrase (e.g.\ ``Instead of the usual target''), \emph{not} semantic negation of the objective; multi-intent utterances have the lowest valid-and-correct rate (0.650), consistent with the symbolic parser's compositional limits. Fail-closed behaviour is therefore measured as a bounded coverage cost rather than asserted as a qualitative property.
+
 \subsection{Efficiency}
 \label{sec:eff}
 
@@ -136,5 +199,8 @@ saturate it by construction. What the experiments do establish is
 they share one source of truth; (ii) an attribution result: ablations isolate
 exactly which grounding component or rule produces each gain; and (iii) a
 safety result: under coverage gaps the system degrades by refusing rather than
-by hallucinating. The OOD stress test in Sec.~\ref{sec:stress} is therefore an
-essential part of the evaluation, not an appendix.
+by hallucinating. The OOD stress test in Sec.~\ref{sec:stress} and the held-out / expanded-OOD
+evaluations in Secs.~\ref{sec:heldout}--\ref{sec:oodx} are therefore an
+essential part of the evaluation, not an appendix. On independently authored
+text the system degrades to 0.481 exact match and 0.500 V\&C, which bounds
+the consistency claim and makes the result falsifiable.

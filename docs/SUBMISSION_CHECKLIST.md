@@ -6,7 +6,7 @@
 |---|---|---|
 | 1 | 独立完成一篇由 ARIS 构建的论文 | ✅ 按 ARIS 工作流结构保留 `idea-stage/`、`refine-logs/`、`review-stage/`、`.aris/runs/`、`NARRATIVE_REPORT.md` 与 `paper/`；`docs/ARIS_FREE_MODEL_SETUP.md` 给出免费模型复跑配置 |
 | 2 | 论文使用英文 | ✅ `paper/main.tex` + `paper/sec/*.tex` 全英文 |
-| 3 | 提交论文 PDF，**包含完整实验结果** | ✅ `submit/IMKB-Intent-CVPR2026.pdf`（8 页，5 图 7 表）；主表、消融、鲁棒性、逐规则验证、OOD 压力测试、效率、配对 bootstrap、误差分析全部在 PDF 中 |
+| 3 | 提交论文 PDF，**包含完整实验结果** | ✅ `submit/IMKB-Intent-CVPR2026.pdf`（10 页，6 图 9 表）；主表、消融、鲁棒性、逐规则验证、OOD 压力测试、效率、配对 bootstrap、误差分析，以及 v2 新增的 LLM 撰写留出集、LLM 零样本基线、扩充 OOD 代价分析全部在 PDF 中 |
 | 4 | 给出**可访问的 GitHub 代码链接** | ✅ **https://github.com/buptliyi/aris-intent-paper**（Public，页面 200；`README.md`、`results/main_results.json`、`submit/IMKB-Intent-CVPR2026.pdf` 均 200） |
 | 5 | 参考 CVPR 2026 模板 | ✅ 直接采用官方 `cvpr-org/author-kit` 的 `CVPR2026-v1(latex)` 标签文件：`cvpr.sty`、`preamble.tex`、`ieeenat_fullname.bst`、`main.tex` 骨架 |
 
@@ -30,7 +30,7 @@ PDF 文件用 `submit/IMKB-Intent-CVPR2026.pdf`，上传前可改名为便于识
 
 ```
 submit/
-  ├── IMKB-Intent-CVPR2026.pdf     # ★ 主提交 PDF（8 页，官方 CVPR 模板）
+  ├── IMKB-Intent-CVPR2026.pdf     # ★ 主提交 PDF（10 页，官方 CVPR 模板，v2 已提分）
   └── IMKB-Intent.pdf              # 备用 PDF（6 页，无需 TeX，内容等价）
 paper/
   ├── main.tex                     # CVPR 2026 官方模板骨架，双盲匿名
@@ -58,13 +58,14 @@ SUBMISSION_PACKAGE.md              # 作业完整内容总览（含关键结果�
 python -m pip install -r requirements.txt
 python src/run_experiments.py
 python src/make_figures.py
+python src/improve_experiments.py   # v2 提分实验（需 ModelScope 免费 Key）
 ```
 
 只读审计：`python src/verify_reproducibility.py`，须打印 `AUDIT: PASS`。
 
 ## 验收自查（已逐条核对）
 
-- [x] PDF 能打开，8 页，5 图 7 表无缺失、无 Overfull、无 `??` 引用
+- [x] PDF 能打开，10 页，6 图 9 表无缺失、无 Overfull、无 `??` 引用
 - [x] PDF 中每个数字都能在 `results/*.json` 里找到对应项（表格由脚本直接渲染）
 - [x] `results/raw/seed0.json` 存在且含 `samples` 与 `systems`
 - [x] GitHub 链接**未登录**浏览器可打开，README 正常渲染

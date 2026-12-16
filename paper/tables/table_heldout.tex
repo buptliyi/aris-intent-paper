@@ -1,0 +1,14 @@
+\begin{table}[t]
+\centering
+\resizebox{\columnwidth}{!}%
+{\begin{tabular}{lccccc}
+\toprule
+System & Slot F1 & Exact & Ver.\ F1 & Unsafe $\downarrow$ & V\&C \\
+\midrule
+Ours (IMKB + verify) & 0.934 & 0.481 & 0.522 & 0.143 & 0.500 \\
+LLM zero-shot baseline & 0.792 & 0.000 & 0.833 & 0.286 & 0.000 \\
+\bottomrule
+\end{tabular}}
+\caption{External-style held-out evaluation on 27 intents authored by an independent LLM (the free Qwen model used as ARIS Executor), with no shared code path with the template generator. Gold labels are written against the public IMKB schema, filtered by an independent rule-based consistency check, and audited by a second independent annotation pass (agreement 1.000). The LLM zero-shot baseline parses the same texts without access to parser or verifier. Paired bootstrap on V\&C (Ours $-$ LLM baseline): +0.497, 95\% CI $[0.300, 0.700]$, 2000 resamples.}
+\label{tab:heldout}
+\end{table}

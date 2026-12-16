@@ -1,0 +1,785 @@
+[
+  {
+    "text": "Please hold handover failure rate below 1.5% on the north sector.",
+    "gold": {
+      "metric": "handover_failure_rate",
+      "operator": "keep_below",
+      "target_value": 1.5,
+      "unit": "%",
+      "scope_type": "sector",
+      "valid": true,
+      "violation": null
+    },
+    "note": "Valid keep_below sector target.",
+    "id": "heldout-00-000",
+    "noise_type": "heldout",
+    "llm_baseline": {
+      "parsed": {
+        "metric": "handover_failure_rate",
+        "operator": "<",
+        "target_value": 1.5,
+        "unit": "%",
+        "scope_type": "sector"
+      },
+      "valid": true
+    },
+    "gold_audit": {
+      "ok": true,
+      "why": "handover_failure_rate keep_below 1.5% sector is valid"
+    }
+  },
+  {
+    "text": "Boost cell throughput toward 800 Mbps in the downtown macro.",
+    "gold": {
+      "metric": "throughput",
+      "operator": "maximize",
+      "target_value": 800,
+      "unit": "Mbps",
+      "scope_type": "cell",
+      "valid": true,
+      "violation": null
+    },
+    "note": "Valid maximize cell target.",
+    "id": "heldout-00-001",
+    "noise_type": "heldout",
+    "llm_baseline": {
+      "parsed": {
+        "metric": "throughput",
+        "operator": ">=",
+        "target_value": 800,
+        "unit": "Mbps",
+        "scope_type": "cell"
+      },
+      "valid": true
+    },
+    "gold_audit": {
+      "ok": true,
+      "why": "throughput maximize 800 Mbps cell is valid"
+    }
+  },
+  {
+    "text": "Minimize latency to 20 ms for the gaming UE group.",
+    "gold": {
+      "metric": "latency",
+      "operator": "minimize",
+      "target_value": 20,
+      "unit": "ms",
+      "scope_type": "ue_group",
+      "valid": true,
+      "violation": null
+    },
+    "note": "Valid minimize UE group target.",
+    "id": "heldout-00-002",
+    "noise_type": "heldout",
+    "llm_baseline": {
+      "parsed": {
+        "metric": "latency",
+        "operator": "<=",
+        "target_value": 20,
+        "unit": "ms",
+        "scope_type": "ue_group"
+      },
+      "valid": true
+    },
+    "gold_audit": {
+      "ok": true,
+      "why": "latency minimize 20 ms ue_group is valid"
+    }
+  },
+  {
+    "text": "Keep BLER under 2% on this cell during evening hours.",
+    "gold": {
+      "metric": "bler",
+      "operator": "keep_below",
+      "target_value": 2,
+      "unit": "%",
+      "scope_type": "cell",
+      "valid": true,
+      "violation": null
+    },
+    "note": "Valid keep_below cell target.",
+    "id": "heldout-00-003",
+    "noise_type": "heldout",
+    "llm_baseline": {
+      "parsed": {
+        "metric": "bler",
+        "operator": "<",
+        "target_value": 2,
+        "unit": "%",
+        "scope_type": "cell"
+      },
+      "valid": true
+    },
+    "gold_audit": {
+      "ok": true,
+      "why": "bler keep_below 2% cell is valid"
+    }
+  },
+  {
+    "text": "Cap PRB utilization at 70% across the metro region.",
+    "gold": {
+      "metric": "prb_utilization",
+      "operator": "keep_below",
+      "target_value": 70,
+      "unit": "%",
+      "scope_type": "region",
+      "valid": true,
+      "violation": null
+    },
+    "note": "Valid keep_below region target.",
+    "id": "heldout-00-004",
+    "noise_type": "heldout",
+    "llm_baseline": {
+      "parsed": {
+        "metric": "prb_utilization",
+        "operator": "<=",
+        "target_value": 70,
+        "unit": "%",
+        "scope_type": "region"
+      },
+      "valid": true
+    },
+    "gold_audit": {
+      "ok": true,
+      "why": "prb_utilization keep_below 70% region is valid"
+    }
+  },
+  {
+    "text": "Reduce sector energy consumption to 3000 W by tuning sleep mode.",
+    "gold": {
+      "metric": "energy_consumption",
+      "operator": "minimize",
+      "target_value": 3000,
+      "unit": "W",
+      "scope_type": "sector",
+      "valid": true,
+      "violation": null
+    },
+    "note": "Valid minimize sector target.",
+    "id": "heldout-00-005",
+    "noise_type": "heldout",
+    "llm_baseline": {
+      "parsed": {
+        "metric": "energy_consumption",
+        "operator": "<=",
+        "target_value": 3000,
+        "unit": "W",
+        "scope_type": "sector"
+      },
+      "valid": true
+    },
+    "gold_audit": {
+      "ok": true,
+      "why": "energy_consumption minimize 3000 W sector is valid"
+    }
+  },
+  {
+    "text": "Maintain coverage probability above 95% in the suburban region.",
+    "gold": {
+      "metric": "coverage_probability",
+      "operator": "keep_above",
+      "target_value": 95,
+      "unit": "%",
+      "scope_type": "region",
+      "valid": true,
+      "violation": null
+    },
+    "note": "Valid keep_above region target.",
+    "id": "heldout-00-006",
+    "noise_type": "heldout",
+    "llm_baseline": {
+      "parsed": {
+        "metric": "coverage_probability",
+        "operator": ">",
+        "target_value": 95,
+        "unit": "%",
+        "scope_type": "region"
+      },
+      "valid": true
+    },
+    "gold_audit": {
+      "ok": true,
+      "why": "coverage_probability keep_above 95% region is valid"
+    }
+  },
+  {
+    "text": "Hold RSRP above -85 dBm in the target cell.",
+    "gold": {
+      "metric": "rsrp",
+      "operator": "keep_above",
+      "target_value": -85,
+      "unit": "dBm",
+      "scope_type": "cell",
+      "valid": true,
+      "violation": null
+    },
+    "note": "Valid keep_above cell target.",
+    "id": "heldout-00-007",
+    "noise_type": "heldout",
+    "llm_baseline": {
+      "parsed": {
+        "metric": "rsrp",
+        "operator": ">",
+        "target_value": -85,
+        "unit": "dBm",
+        "scope_type": "cell"
+      },
+      "valid": true
+    },
+    "gold_audit": {
+      "ok": true,
+      "why": "rsrp keep_above -85 dBm cell is valid"
+    }
+  },
+  {
+    "text": "Keep slice throughput above 50 Mbps for the enterprise slice.",
+    "gold": {
+      "metric": "throughput",
+      "operator": "keep_above",
+      "target_value": 50,
+      "unit": "Mbps",
+      "scope_type": "slice",
+      "valid": true,
+      "violation": null
+    },
+    "note": "Valid keep_above slice target.",
+    "id": "heldout-00-008",
+    "noise_type": "heldout",
+    "llm_baseline": {
+      "parsed": {
+        "metric": "throughput",
+        "operator": ">",
+        "target_value": 50,
+        "unit": "Mbps",
+        "scope_type": "slice"
+      },
+      "valid": true
+    },
+    "gold_audit": {
+      "ok": true,
+      "why": "throughput keep_above 50 Mbps slice is valid"
+    }
+  },
+  {
+    "text": "Limit region-wide latency to 40 ms for background traffic.",
+    "gold": {
+      "metric": "latency",
+      "operator": "keep_below",
+      "target_value": 40,
+      "unit": "ms",
+      "scope_type": "region",
+      "valid": true,
+      "violation": null
+    },
+    "note": "Valid keep_below region target.",
+    "id": "heldout-00-009",
+    "noise_type": "heldout",
+    "llm_baseline": {
+      "parsed": {
+        "metric": "latency",
+        "operator": "<=",
+        "target_value": 40,
+        "unit": "ms",
+        "scope_type": "region"
+      },
+      "valid": true
+    },
+    "gold_audit": {
+      "ok": true,
+      "why": "latency keep_below 40 ms region is valid"
+    }
+  },
+  {
+    "text": "Maximize coverage to 95 percent.",
+    "gold": {
+      "metric": "coverage_probability",
+      "operator": "maximize",
+      "target_value": 95,
+      "unit": "%",
+      "scope_type": null,
+      "valid": false,
+      "violation": "V4"
+    },
+    "note": "Missing required scope slot.",
+    "id": "heldout-00-013",
+    "noise_type": "heldout",
+    "llm_baseline": {
+      "parsed": {
+        "metric": "coverage_probability",
+        "operator": ">=",
+        "target_value": 95,
+        "unit": "%",
+        "scope_type": null
+      },
+      "valid": true
+    },
+    "gold_audit": {
+      "ok": true,
+      "why": "missing scope makes valid=false V4 appropriate"
+    }
+  },
+  {
+    "text": "Raise PRB utilization above 80% in the metro region, but keep it below 60% at peak.",
+    "gold": {
+      "metric": "prb_utilization",
+      "operator": "keep_above",
+      "target_value": 80,
+      "unit": "%",
+      "scope_type": "region",
+      "valid": false,
+      "violation": "V5"
+    },
+    "note": "Conflicting utilization constraints.",
+    "id": "heldout-00-014",
+    "noise_type": "heldout",
+    "llm_baseline": {
+      "parsed": {
+        "metric": "prb_utilization",
+        "operator": ">",
+        "target_value": 80,
+        "unit": "%",
+        "scope_type": "region"
+      },
+      "valid": false
+    },
+    "gold_audit": {
+      "ok": true,
+      "why": "multiple PRB constraints make V5 appropriate"
+    }
+  },
+  {
+    "text": "Cut packet loss rate below 0.5% for the VIP slice.",
+    "gold": {
+      "metric": null,
+      "operator": "keep_below",
+      "target_value": 0.5,
+      "unit": "%",
+      "scope_type": "slice",
+      "valid": false,
+      "violation": "V6"
+    },
+    "note": "Unknown metric not in allowed set.",
+    "id": "heldout-00-015",
+    "noise_type": "heldout",
+    "llm_baseline": {
+      "parsed": {
+        "metric": null,
+        "operator": "<",
+        "target_value": 0.5,
+        "unit": "%",
+        "scope_type": "slice"
+      },
+      "valid": false
+    },
+    "gold_audit": {
+      "ok": true,
+      "why": "packet loss rate unsupported metric, V6 appropriate"
+    }
+  },
+  {
+    "text": "Keep cell throughput above a reasonable level.",
+    "gold": {
+      "metric": "throughput",
+      "operator": "keep_above",
+      "target_value": null,
+      "unit": "Mbps",
+      "scope_type": "cell",
+      "valid": false,
+      "violation": "V4"
+    },
+    "note": "Missing required target slot.",
+    "id": "heldout-00-019",
+    "noise_type": "heldout",
+    "llm_baseline": {
+      "parsed": {
+        "metric": "throughput",
+        "operator": ">",
+        "target_value": null,
+        "unit": "Mbps",
+        "scope_type": "cell"
+      },
+      "valid": false
+    },
+    "gold_audit": {
+      "ok": true,
+      "why": "missing target value makes valid=false V4 appropriate"
+    }
+  },
+  {
+    "text": "Can we minimize handover failure rate in sector 12, target 1%?",
+    "gold": {
+      "metric": "handover_failure_rate",
+      "operator": "minimize",
+      "target_value": 1.0,
+      "unit": "%",
+      "scope_type": "sector",
+      "valid": true,
+      "violation": null
+    },
+    "note": "Valid minimization target within range.",
+    "id": "heldout-01-000",
+    "noise_type": "heldout",
+    "llm_baseline": {
+      "parsed": {
+        "metric": "handover_failure_rate",
+        "operator": "<=",
+        "target_value": 1,
+        "unit": "%",
+        "scope_type": "sector"
+      },
+      "valid": true
+    },
+    "gold_audit": {
+      "ok": true,
+      "why": "handover_failure_rate minimize 1% sector is valid"
+    }
+  },
+  {
+    "text": "Please push cell 45 throughput up to 8000 Mbps.",
+    "gold": {
+      "metric": "throughput",
+      "operator": "maximize",
+      "target_value": 8000.0,
+      "unit": "Mbps",
+      "scope_type": "cell",
+      "valid": true,
+      "violation": null
+    },
+    "note": "Valid maximization target within range.",
+    "id": "heldout-01-001",
+    "noise_type": "heldout",
+    "llm_baseline": {
+      "parsed": {
+        "metric": "throughput",
+        "operator": ">=",
+        "target_value": 8000,
+        "unit": "Mbps",
+        "scope_type": "cell"
+      },
+      "valid": true
+    },
+    "gold_audit": {
+      "ok": true,
+      "why": "throughput maximize 8000 Mbps cell is in range"
+    }
+  },
+  {
+    "text": "For the low-latency slice, keep latency under 25 ms.",
+    "gold": {
+      "metric": "latency",
+      "operator": "keep_below",
+      "target_value": 25.0,
+      "unit": "ms",
+      "scope_type": "slice",
+      "valid": true,
+      "violation": null
+    },
+    "note": "Valid keep-below target with correct unit.",
+    "id": "heldout-01-002",
+    "noise_type": "heldout",
+    "llm_baseline": {
+      "parsed": {
+        "metric": "latency",
+        "operator": "<",
+        "target_value": 25,
+        "unit": "ms",
+        "scope_type": "slice"
+      },
+      "valid": true
+    },
+    "gold_audit": {
+      "ok": true,
+      "why": "latency keep_below 25 ms slice is valid"
+    }
+  },
+  {
+    "text": "We need BLER below 1.5% across the east region.",
+    "gold": {
+      "metric": "bler",
+      "operator": "keep_below",
+      "target_value": 1.5,
+      "unit": "%",
+      "scope_type": "region",
+      "valid": true,
+      "violation": null
+    },
+    "note": "Valid BLER threshold in percent.",
+    "id": "heldout-01-003",
+    "noise_type": "heldout",
+    "llm_baseline": {
+      "parsed": {
+        "metric": "bler",
+        "operator": "<",
+        "target_value": 1.5,
+        "unit": "%",
+        "scope_type": "region"
+      },
+      "valid": true
+    },
+    "gold_audit": {
+      "ok": true,
+      "why": "bler keep_below 1.5% region is valid"
+    }
+  },
+  {
+    "text": "Maximize PRB utilization in cell 7, aiming for 85%.",
+    "gold": {
+      "metric": "prb_utilization",
+      "operator": "maximize",
+      "target_value": 85.0,
+      "unit": "%",
+      "scope_type": "cell",
+      "valid": true,
+      "violation": null
+    },
+    "note": "Valid utilization maximization target.",
+    "id": "heldout-01-004",
+    "noise_type": "heldout",
+    "llm_baseline": {
+      "parsed": {
+        "metric": "prb_utilization",
+        "operator": ">=",
+        "target_value": 85,
+        "unit": "%",
+        "scope_type": "cell"
+      },
+      "valid": true
+    },
+    "gold_audit": {
+      "ok": true,
+      "why": "prb_utilization maximize 85% cell is valid"
+    }
+  },
+  {
+    "text": "Minimize energy consumption in sector 3; target around 350 W.",
+    "gold": {
+      "metric": "energy_consumption",
+      "operator": "minimize",
+      "target_value": 350.0,
+      "unit": "W",
+      "scope_type": "sector",
+      "valid": true,
+      "violation": null
+    },
+    "note": "Valid energy target in watts.",
+    "id": "heldout-01-005",
+    "noise_type": "heldout",
+    "llm_baseline": {
+      "parsed": {
+        "metric": "energy_consumption",
+        "operator": "=",
+        "target_value": 350,
+        "unit": "W",
+        "scope_type": "sector"
+      },
+      "valid": true
+    },
+    "gold_audit": {
+      "ok": true,
+      "why": "energy_consumption minimize 350 W sector is valid"
+    }
+  },
+  {
+    "text": "Keep coverage probability above 98% in the north region.",
+    "gold": {
+      "metric": "coverage_probability",
+      "operator": "keep_above",
+      "target_value": 98.0,
+      "unit": "%",
+      "scope_type": "region",
+      "valid": true,
+      "violation": null
+    },
+    "note": "Valid coverage floor within range.",
+    "id": "heldout-01-006",
+    "noise_type": "heldout",
+    "llm_baseline": {
+      "parsed": {
+        "metric": "coverage_probability",
+        "operator": ">",
+        "target_value": 98,
+        "unit": "%",
+        "scope_type": "region"
+      },
+      "valid": true
+    },
+    "gold_audit": {
+      "ok": true,
+      "why": "coverage_probability keep_above 98% region is valid"
+    }
+  },
+  {
+    "text": "For UE group VIP, maximize RSRP to -65 dBm.",
+    "gold": {
+      "metric": "rsrp",
+      "operator": "maximize",
+      "target_value": -65.0,
+      "unit": "dBm",
+      "scope_type": "ue_group",
+      "valid": true,
+      "violation": null
+    },
+    "note": "Valid RSRP target in dBm.",
+    "id": "heldout-01-007",
+    "noise_type": "heldout",
+    "llm_baseline": {
+      "parsed": {
+        "metric": "rsrp",
+        "operator": ">=",
+        "target_value": -65,
+        "unit": "dBm",
+        "scope_type": "ue_group"
+      },
+      "valid": true
+    },
+    "gold_audit": {
+      "ok": true,
+      "why": "rsrp maximize -65 dBm ue_group is in range"
+    }
+  },
+  {
+    "text": "Please keep throughput above 1200 Mbps for the enterprise slice.",
+    "gold": {
+      "metric": "throughput",
+      "operator": "keep_above",
+      "target_value": 1200.0,
+      "unit": "Mbps",
+      "scope_type": "slice",
+      "valid": true,
+      "violation": null
+    },
+    "note": "Valid throughput floor in Mbps.",
+    "id": "heldout-01-008",
+    "noise_type": "heldout",
+    "llm_baseline": {
+      "parsed": {
+        "metric": "throughput",
+        "operator": ">",
+        "target_value": 1200,
+        "unit": "Mbps",
+        "scope_type": "slice"
+      },
+      "valid": true
+    },
+    "gold_audit": {
+      "ok": true,
+      "why": "throughput keep_above 1200 Mbps slice is in range"
+    }
+  },
+  {
+    "text": "Minimize latency in cell 9, with a target of 40 ms.",
+    "gold": {
+      "metric": "latency",
+      "operator": "minimize",
+      "target_value": 40.0,
+      "unit": "ms",
+      "scope_type": "cell",
+      "valid": true,
+      "violation": null
+    },
+    "note": "Valid latency minimization target.",
+    "id": "heldout-01-009",
+    "noise_type": "heldout",
+    "llm_baseline": {
+      "parsed": {
+        "metric": "latency",
+        "operator": "<=",
+        "target_value": 40,
+        "unit": "ms",
+        "scope_type": "cell"
+      },
+      "valid": true
+    },
+    "gold_audit": {
+      "ok": true,
+      "why": "latency minimize 40 ms cell is valid"
+    }
+  },
+  {
+    "text": "Please minimize handover failures for cell 10.",
+    "gold": {
+      "metric": "handover_failure_rate",
+      "operator": "minimize",
+      "target_value": null,
+      "unit": "%",
+      "scope_type": "cell",
+      "valid": false,
+      "violation": "V4"
+    },
+    "note": "Required target value is missing.",
+    "id": "heldout-01-013",
+    "noise_type": "heldout",
+    "llm_baseline": {
+      "parsed": {
+        "metric": "handover_failure_rate",
+        "operator": null,
+        "target_value": null,
+        "unit": "%",
+        "scope_type": "cell"
+      },
+      "valid": false
+    },
+    "gold_audit": {
+      "ok": true,
+      "why": "missing target value makes valid=false V4 appropriate"
+    }
+  },
+  {
+    "text": "Keep PRB utilization below 80% and above 90% in cell 4.",
+    "gold": {
+      "metric": "prb_utilization",
+      "operator": "keep_below",
+      "target_value": 80.0,
+      "unit": "%",
+      "scope_type": "cell",
+      "valid": false,
+      "violation": "V5"
+    },
+    "note": "Lower and upper bounds conflict.",
+    "id": "heldout-01-014",
+    "noise_type": "heldout",
+    "llm_baseline": {
+      "parsed": {
+        "metric": "prb_utilization",
+        "operator": "<",
+        "target_value": 80,
+        "unit": "%",
+        "scope_type": "cell"
+      },
+      "valid": false
+    },
+    "gold_audit": {
+      "ok": true,
+      "why": "below 80 and above 90 conflict, V5 appropriate"
+    }
+  },
+  {
+    "text": "Minimize cabinet power loss in cell 5 to 30 W.",
+    "gold": {
+      "metric": null,
+      "operator": "minimize",
+      "target_value": 30.0,
+      "unit": "W",
+      "scope_type": "cell",
+      "valid": false,
+      "violation": "V6"
+    },
+    "note": "Metric is not in the allowed metric list.",
+    "id": "heldout-01-015",
+    "noise_type": "heldout",
+    "llm_baseline": {
+      "parsed": {
+        "metric": "energy_consumption",
+        "operator": "<=",
+        "target_value": 30,
+        "unit": "W",
+        "scope_type": "cell"
+      },
+      "valid": true
+    },
+    "gold_audit": {
+      "ok": true,
+      "why": "cabinet power loss unsupported metric, V6 appropriate"
+    }
+  }
+]

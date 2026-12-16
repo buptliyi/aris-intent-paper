@@ -80,7 +80,30 @@ V&C = valid-and-correct; Unsafe = fraction of invalid intents wrongly accepted.
 The in-distribution scores are saturated **by construction** because the
 benchmark is generated from the same schema the system reads. The paper states
 this explicitly and includes the OOD stress test to characterize the
-coverage–safety trade-off. See `paper/sec/5_results.tex` §5.7.
+coverage–safety trade-off. See `paper/sec/5_results.tex` §5.9.
+
+### 2b. Reviewer-driven generalization probes (v2)
+
+Added in response to the AI review (4.5/10, Weak Reject), implemented by
+`src/improve_experiments.py` with the ARIS Executor model (ModelScope free Qwen):
+
+- **LLM-authored held-out set**: 40 operator-style intents written by an
+  independent LLM with no shared code path with `corpus.py`; gold labels
+  filtered by a rule-based consistency check (**27 retained**, 13 discarded)
+  and audited by a second independent pass (agreement **1.000**).
+- **Learned baseline**: LLM zero-shot parsing on the identical texts.
+
+| System | Slot F1 | Exact | Ver. F1 | Unsafe ↓ | V&C ↑ |
+|---|---|---|---|---|---|
+| **Ours (IMKB + verify)** | **0.934** | **0.481** | 0.522 | **0.143** | **0.500** |
+| LLM zero-shot baseline | 0.792 | 0.000 | **0.833** | 0.286 | 0.000 |
+
+The system is **no longer saturated** on independent text (exact 1.000 → 0.481),
+which makes the result falsifiable while retaining a clear V&C advantage over a
+learned comparator. Expanded OOD (`results/ood_expanded.json`) reports the
+fail-closed cost separately: valid false-reject 0.200 / 0.000 / 0.200 and
+invalid unsafe-accept **0.000 / 0.000 / 0.000** for paraphrase / negation /
+multi-intent, with V&C 0.800 / 1.000 / 0.650.
 
 ---
 
@@ -98,12 +121,13 @@ coverage–safety trade-off. See `paper/sec/5_results.tex` §5.7.
 │   ├── metrics.py              # slot/exact/verification/V&C/reason metrics + paired bootstrap
 │   ├── run_experiments.py      # main runner -> results/*.json + results/raw/seed*.json
 │   ├── make_figures.py         # JSON -> figures + LaTeX tables
+│   └── improve_experiments.py  # v2: LLM-authored held-out set, LLM baseline, expanded OOD
 │   └── make_pdf.py             # JSON + figures -> standalone PDF (no TeX required)
 ├── results/
 │   ├── *.json                  # all aggregates
 │   ├── raw/seed{0..4}.json     # per-sample gold + per-system predictions
-│   ├── figures/*.png           # 5 figures used in the paper
-│   └── tables/*.tex            # 7 LaTeX tables used in the paper
+│   ├── figures/*.png           # 6 figures used in the paper
+│   └── tables/*.tex            # 9 LaTeX tables used in the paper
 ├── paper/                      # self-contained CVPR 2026 LaTeX project
 │   ├── main.tex, main.bib, preamble.tex, cvpr.sty, ieeenat_fullname.bst
 │   ├── sec/*.tex               # 8 sections of the English paper
@@ -116,6 +140,8 @@ coverage–safety trade-off. See `paper/sec/5_results.tex` §5.7.
 ├── idea-stage/IDEA_REPORT.md        # ARIS idea-stage artifact
 ├── refine-logs/EXPERIMENT_PLAN.md   # ARIS experiment plan artifact
 ├── review-stage/AUTO_REVIEW.md      # ARIS reviewer/author loop record
+├── review-stage/AI_REVIEW_SCORE.md     # real dual-model AI peer review + scores
+└── review-stage/ARIS_IMPROVEMENT_LOG.md # ARIS-driven improvement record
 ├── NARRATIVE_REPORT.md              # ARIS narrative report artifact
 ├── docs/
 │   ├── ARIS_FREE_MODEL_SETUP.md # ModelScope + llm-chat MCP, free-tier ARIS config

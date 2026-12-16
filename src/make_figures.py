@@ -302,16 +302,86 @@ def table_dataset() -> None:
             f"Pooled over 5 seeds & {d['valid']} & {d['invalid']} & -- & -- & -- \\\\",
             "\\bottomrule"]
     body = "\\begin{tabular}{lccccc}\n" + "\n".join(rows) + "\n\\end{tabular}"
-    cap = ("Benchmark composition. All samples are generated deterministically from "
-           "(seed, split) with machine-generated gold annotations; no manual labelling "
-           "and no external corpus are involved.")
+    cap = ("Composition of the main deterministic benchmark. All samples are generated "
+           "from (seed, split) with machine-generated gold annotations; no manual "
+           "labelling is involved. A separate LLM-authored held-out set "
+           "(Tab.~\\ref{tab:heldout}) is used to probe generalization beyond this "
+           "closed-world generator.")
     (TAB / "table_dataset.tex").write_text(wrap_table(body, cap, "tab:dataset"), encoding="utf-8")
+
+
+def fig_generalization() -> None:
+    """Held-out generalization: Ours vs LLM zero-shot baseline."""
+    d = load("heldout")["systems"]
+    names = ["Ours (IMKB + verify)", "LLM zero-shot baseline"]
+    keys = ["slot_f1", "exact_match", "verify_f1", "valid_and_correct"]
+    labels = ["Slot F1", "Exact", "Ver. F1", "V&C"]
+    x = np.arange(len(keys)); w = 0.34
+    fig, ax = plt.subplots(figsize=(7.4, 3.0), dpi=200)
+    for i, (n, c) in enumerate(zip(names, [BLUE, AMBER])):
+        vals = [d[n][k] for k in keys]
+        ax.bar(x + (i - 0.5) * w, vals, w, label=n, color=c, edgecolor="white", linewidth=.6)
+        for j, v in enumerate(vals):
+            ax.text(x[j] + (i - 0.5) * w, v + .02, f"{v:.2f}", ha="center", fontsize=7.5)
+    ax.set_xticks(x); ax.set_xticklabels(labels)
+    ax.set_ylim(0, 1.15); ax.set_ylabel("score")
+    ax.legend(frameon=False, fontsize=8, loc="lower left", ncol=2)
+    ax.set_title("LLM-authored held-out set (independent of the template generator)", fontsize=9)
+    fig.tight_layout(); fig.savefig(FIG / "fig6_generalization.png"); plt.close(fig)
+
+
+def table_heldout() -> None:
+    d = load("heldout")
+    s = d["systems"]
+    rows = ["\\toprule",
+            "System & Slot F1 & Exact & Ver.\\ F1 & Unsafe $\\downarrow$ & V\\&C \\\\",
+            "\\midrule"]
+    for n, v in s.items():
+        rows.append(f"{esc(n)} & {v['slot_f1']:.3f} & {v['exact_match']:.3f} & "
+                    f"{v['verify_f1']:.3f} & {v['unsafe_accept_rate']:.3f} & "
+                    f"{v['valid_and_correct']:.3f} \\\\")
+    rows += ["\\bottomrule"]
+    body = "\\begin{tabular}{lccccc}\n" + "\n".join(rows) + "\n\\end{tabular}"
+    cap = ("External-style held-out evaluation on " + str(d["n"]) + " intents authored "
+           "by an independent LLM (the free Qwen model used as ARIS Executor), with no "
+           "shared code path with the template generator. Gold labels are written "
+           "against the public IMKB schema, filtered by an independent rule-based "
+           "consistency check, and audited by a second independent annotation pass "
+           f"(agreement {d['inter_annotator_agreement']:.3f}). The LLM zero-shot "
+           "baseline parses the same texts without access to parser or verifier. "
+           + (f"Paired bootstrap on V\\&C (Ours $-$ LLM baseline): "
+              f"+{b['mean']:.3f}, 95\\% CI $[{b['ci_low']:.3f}, {b['ci_high']:.3f}]$, "
+              f"{b['n_bootstrap']} resamples."
+              if (b := d.get("heldout_vc_bootstrap_vs_llm")) else ""))
+    (TAB / "table_heldout.tex").write_text(wrap_table(body, cap, "tab:heldout"), encoding="utf-8")
+
+
+def table_ood_expanded() -> None:
+    d = load("ood_expanded")["by_type"]
+    rows = ["\\toprule",
+            "OOD type & $n$ (val/inv) & Valid false reject & Invalid unsafe accept & V\\&C \\\\",
+            "\\midrule"]
+    nice = {"paraphrase": "Paraphrase", "negation": "Negation", "multi_intent": "Multi-intent"}
+    for k, v in d.items():
+        rows.append(f"{nice[k]} & {v['n']} ({v['n_valid']}/{v['n_invalid']}) & "
+                    f"{v['valid_false_reject_rate']:.3f} & "
+                    f"{v['invalid_unsafe_accept_rate']:.3f} & "
+                    f"{v['valid_exact_and_correct']:.3f} \\\\")
+    rows += ["\\bottomrule"]
+    body = "\\begin{tabular}{lcccc}\n" + "\n".join(rows) + "\n\\end{tabular}"
+    cap = ("Expanded OOD evaluation: surface-only perturbations with gold labels "
+           "unchanged, now reporting valid and invalid subsets separately. "
+           "'Valid false reject' is the cost of fail-closed behaviour on legitimate "
+           "intents; 'invalid unsafe accept' is the safety leakage on illegal ones.")
+    (TAB / "table_ood_expanded.tex").write_text(wrap_table(body, cap, "tab:oodx"), encoding="utf-8")
 
 
 def main() -> None:
     fig_architecture(); fig_robustness(); fig_ablation(); fig_ood(); fig_efficiency()
+    fig_generalization()
     table_main(); table_ablation(); table_robustness(); table_verification()
     table_stress(); table_efficiency(); table_dataset()
+    table_heldout(); table_ood_expanded()
     print("figures:", ", ".join(sorted(p.name for p in FIG.glob("*.png"))))
     print("tables :", ", ".join(sorted(p.name for p in TAB.glob("*.tex"))))
 

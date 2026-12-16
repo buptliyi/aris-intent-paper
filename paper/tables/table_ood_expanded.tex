@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\resizebox{\columnwidth}{!}%
+{\begin{tabular}{lcccc}
+\toprule
+OOD type & $n$ (val/inv) & Valid false reject & Invalid unsafe accept & V\&C \\
+\midrule
+Paraphrase & 40 (20/20) & 0.200 & 0.000 & 0.800 \\
+Negation & 40 (20/20) & 0.000 & 0.000 & 1.000 \\
+Multi-intent & 40 (20/20) & 0.200 & 0.000 & 0.650 \\
+\bottomrule
+\end{tabular}}
+\caption{Expanded OOD evaluation: surface-only perturbations with gold labels unchanged, now reporting valid and invalid subsets separately. 'Valid false reject' is the cost of fail-closed behaviour on legitimate intents; 'invalid unsafe accept' is the safety leakage on illegal ones.}
+\label{tab:oodx}
+\end{table}

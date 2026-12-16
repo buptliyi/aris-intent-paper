@@ -1,0 +1,33 @@
+{
+  "note": "surface-only OOD perturbation; gold labels unchanged; valid/invalid composition reported separately",
+  "n": 120,
+  "by_type": {
+    "paraphrase": {
+      "n": 40,
+      "n_valid": 20,
+      "n_invalid": 20,
+      "valid_exact_and_correct": 0.8,
+      "valid_false_reject_rate": 0.2,
+      "invalid_unsafe_accept_rate": 0.0,
+      "reject_rate": 0.6
+    },
+    "negation": {
+      "n": 40,
+      "n_valid": 20,
+      "n_invalid": 20,
+      "valid_exact_and_correct": 1.0,
+      "valid_false_reject_rate": 0.0,
+      "invalid_unsafe_accept_rate": 0.0,
+      "reject_rate": 0.5
+    },
+    "multi_intent": {
+      "n": 40,
+      "n_valid": 20,
+      "n_invalid": 20,
+      "valid_exact_and_correct": 0.65,
+      "valid_false_reject_rate": 0.2,
+      "invalid_unsafe_accept_rate": 0.0,
+      "reject_rate": 0.6
+    }
+  }
+}

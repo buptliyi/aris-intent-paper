@@ -9,7 +9,7 @@
 
 | # | 交付物 | 具体内容 |
 |---|---|---|
-| 1 | **论文 PDF** | `submit/IMKB-Intent-CVPR2026.pdf` —— 8 页，官方 CVPR 2026 author-kit 编译，双盲匿名，含 5 图 7 表与全部实验结果 |
+| 1 | **论文 PDF** | `submit/IMKB-Intent-CVPR2026.pdf` —— 10 页，官方 CVPR 2026 author-kit 编译，双盲匿名，含 6 图 9 表与全部实验结果 |
 | 2 | **可访问的代码链接** | **https://github.com/buptliyi/aris-intent-paper** —— Public，已验证页面 200、README 正常渲染、PDF 与结果文件可直接下载 |
 
 另有备用 PDF `submit/IMKB-Intent.pdf`（6 页，无需 TeX，内容等价），若提交系统对主 PDF 有问题可用它。
@@ -78,9 +78,11 @@ python src/make_figures.py
 - **OOD 压力（fail-closed）**：`double_typo` exact 0.412 / reject 0.588；`unseen_unit` exact 0.000 / reject **1.000**。这是刻意加入的"不完美"结果，说明覆盖缺口下系统选择拒答而非臆测。
 - **复现审计**：`verify_reproducibility.py` 从 `results/raw/seed{0..4}.json` 只读重算，`max |delta| = 0.00e+00`，`AUDIT: PASS`。
 
+**v2 提分改进（回应 AI 审稿）**：独立 LLM 撰写的留出集（40 条撰写、27 条经规则核验保留、双遍标注一致率 1.000）上，系统**不再饱和** —— Ours slotF1 0.934 / exact 0.481 / V&C 0.500 / unsafe 0.143，而 LLM 零样本基线为 0.792 / 0.000 / 0.000 / 0.286；扩充 OOD 分别报告合法意图误拒与非法意图误收（paraphrase 0.200/0.000、negation 0.000/0.000、multi-intent 0.200/0.000，V&C 0.800/1.000/0.650）。
+
 > 分布内分数饱和是**构造使然**（合成闭合世界 + 同一 schema 两用），论文 §5.7 与 Limitations 明确声明其证明边界：一致性、归因、安全性；不声称人类级语言理解。
 
-**PDF 内 7 张表**：benchmark composition、main comparison、robustness、ablation、per-rule verification、OOD stress、efficiency；**5 张图**：architecture、robustness、ablation、OOD、efficiency。所有表格/图由 `src/make_figures.py` 直接从 `results/*.json` 渲染，不存在手抄数字。
+**PDF 内 9 张表**：benchmark composition、main comparison、robustness、ablation、per-rule verification、OOD stress、efficiency、**LLM-authored held-out**、**expanded OOD cost**；**6 张图**：architecture、robustness、ablation、OOD、efficiency、**held-out generalization**。所有表格/图由 `src/make_figures.py` 直接从 `results/*.json` 渲染，不存在手抄数字。
 
 ---
 
@@ -89,7 +91,8 @@ python src/make_figures.py
 ```bash
 python -m pip install -r requirements.txt   # numpy, matplotlib, reportlab
 python src/run_experiments.py               # -> results/*.json, results/raw/seed*.json
-python src/make_figures.py                  # -> 5 图 + 7 张 LaTeX 表
+python src/make_figures.py                  # -> 6 图 + 9 张 LaTeX 表
+python src/improve_experiments.py          # -> 留出集 / LLM 基线 / 扩充 OOD（需 ModelScope 免费 Key）
 python src/make_pdf.py                     # -> 备用 PDF（无需 TeX）
 python src/verify_reproducibility.py        # 只读审计，须打印 AUDIT: PASS
 ```
@@ -106,6 +109,7 @@ python src/verify_reproducibility.py        # 只读审计，须打印 AUDIT: PA
 | `.aris/runs/imkb-ran-intents-20261215.json` | 工作流 run state（`research-lit=done`、`idea-creator=running`） |
 | `.claude/sessions/` | 189 条消息、94 次工具调用的真实会话记录（**含 API Key，已 gitignore，未进历史**） |
 | `refine-logs/`、`review-stage/AUTO_REVIEW.md` | 跨模型审稿循环产物，8 个 issue 及修正 |
+| `review-stage/AI_REVIEW_SCORE.md`、`ARIS_IMPROVEMENT_LOG.md` | 真实双模型 AI 审稿评分 + ARIS 驱动的提分改进记录 |
 | `NARRATIVE_REPORT.md` | 从 idea 到 submission 的研究叙事 |
 | `docs/ARIS_FREE_MODEL_SETUP.md` | ModelScope 国产免费模型 + `llm-chat` MCP reviewer 配置 |
 | `docs/EXPERIMENT_LOG.md` | 实验日志 |
@@ -114,22 +118,32 @@ python src/verify_reproducibility.py        # 只读审计，须打印 AUDIT: PA
 
 ---
 
-## 七、合规与安全检查（已全部通过）
+## 七、AI 审稿评分（本作业的评分标准）
+
+- 首次审稿（`review-stage/AI_REVIEW_SCORE.md`）：**4.5 / 10，Weak Reject**
+- 用 ARIS Executor 国产免费模型驱动三项改进后复评（`review-stage/AI_REVIEW_SCORE_V2.md`）：
+  **5.0 / 10，Borderline（+0.5，跨过接收边界）**，置信度 4/5
+- 提分主因：独立 LLM 撰写留出集让系统**不再饱和**（exact 1.000 → 0.481）、
+  加入 LLM 零样本学习基线（V&C 0.500 vs 0.000，bootstrap +0.497 CI [0.300, 0.700]）、
+  扩充 OOD 并分别量化合法误拒与非法误收
+- 审稿、复评均为 ModelScope 两个国产免费模型的真实 API 调用，原始响应与 ARIS 会话日志均在仓库内
+
+## 八、合规与安全检查（已全部通过）
 
 - [x] 双盲：git 作者统一 `Anonymous <anonymous@submission.org>`，README、PDF 元数据无真实姓名/学校
 - [x] 仓库 Public（`private: false`），未登录浏览器可打开，页面 200
 - [x] 已跟踪文件无任何 API Key（`git grep --cached` 校验）；`.claude/sessions/`、`.s-tmp/` 已加入 `.gitignore`，从未进入 git 历史
 - [x] 论文数字与 `results/*.json` 一致（`results/efficiency.json` 曾被 ARIS 重跑改动，已恢复）
-- [x] PDF：8 页、5 图、7 表、0 个 `??` 引用、0 Overfull box、BibTeX 无警告
+- [x] PDF：10 页、6 图、9 表、0 个 `??` 引用、0 Overfull box、BibTeX 无警告
 - [x] CRLF 与二进制保护：`.gitattributes`
 
 ---
 
-## 八、常见问题
+## 九、常见问题
 
 | 情况 | 处理 |
 |---|---|
-| 提交系统不收 8 页 PDF | 改用 `submit/IMKB-Intent.pdf`（6 页，同数字同图表） |
+| 提交系统不收 10 页 PDF | 改用 `submit/IMKB-Intent.pdf`（6 页，覆盖主基准；新增两节仅在主 PDF 中） |
 | 导师打不开 GitHub | 确认 `https://github.com/buptliyi/aris-intent-paper` 为 Public；国内网络偶有间歇性超时，多刷新或换网络 |
 | 想证明数字不是编的 | 跑 `python src/verify_reproducibility.py`，或直接看 `results/raw/seed0.json` 的逐样本预测 |
 | 需要 LaTeX 源 | `paper/` 整目录，自包含，Overleaf 可直接编译 |

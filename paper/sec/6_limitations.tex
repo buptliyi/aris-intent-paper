@@ -2,11 +2,15 @@
 \label{sec:limitations}
 
 \textbf{Synthetic, closed-world data.} IMKB-Intent is generated
-deterministically from the same schema the system reads. There are no real
-operator logs, no human-authored intents, and no inter-annotator study. The
-perfect in-distribution scores therefore measure consistency, not
-generalization; we discuss this explicitly in Sec.~\ref{sec:honest} and
-provide an OOD stress test to expose the boundary.
+deterministically from the same schema the system reads. The main benchmark
+contains no real operator logs. The perfect in-distribution scores therefore
+measure consistency, not generalization; we discuss this explicitly in
+Sec.~\ref{sec:honest}, provide an OOD stress test to expose the boundary, and
+add an LLM-authored held-out set with a second-pass annotation audit
+(Sec.~\ref{sec:heldout}). That held-out set is still LLM-authored rather than
+collected from operators, is small (tens of intents), and its gold labels are
+checked against the same public schema, so it narrows but does not close the
+external-validity gap; there is no human inter-annotator study on real logs.
 
 \textbf{Finite knowledge base.} The current IMKB enumerates only eight
 metrics, four operator classes, five scope types and six rules. Real 3GPP
@@ -21,8 +25,11 @@ paired with a human-in-the-loop escalation path and an alias-induction
 mechanism, otherwise legitimate but novel phrasings are simply dropped.
 
 \textbf{No learned component and English only.} The parser is purely symbolic;
-it cannot handle compositional or multi-sentence intents, negation,
-disjunction, or pragmatic ambiguity that a neural model might resolve. All
+it cannot handle compositional or multi-sentence intents, \emph{semantic}
+negation, disjunction, or pragmatic ambiguity that a neural model might
+resolve. The \texttt{negation} subset of Sec.~\ref{sec:oodx} only tests a
+leading contrastive phrase, which explains its 1.000 V\&C and does not
+contradict this limitation. All
 experiments are in English, and no multilingual evaluation is performed.
 
 \textbf{No end-to-end network validation.} We verify the \emph{intent

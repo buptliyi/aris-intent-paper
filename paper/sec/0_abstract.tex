@@ -24,6 +24,6 @@ metrics. A paired bootstrap yields a 0.252 gain in valid-and-correct rate
 shows graceful degradation: when expressions fall outside IMKB coverage the
 system \emph{fails closed}, rejecting 58.8\% of double-typo and 100\% of
 unseen-unit intents rather than emitting plausible but wrong structures. The
-full pipeline runs at 0.293 ms/intent on a CPU-only machine. All tables,
+full pipeline runs at 0.293 ms/intent on a CPU-only machine. To probe the boundary of this closed world we add three reviewer-driven evaluations: a held-out set authored by an independent LLM with rule-checked, independently audited gold labels; an LLM zero-shot parsing baseline on the identical texts; and an expanded OOD suite that separates the cost of refusing legitimate intents from the safety leakage of admitting illegal ones. All tables,
 figures and raw per-seed predictions are released for exact reproduction.
 \end{abstract}

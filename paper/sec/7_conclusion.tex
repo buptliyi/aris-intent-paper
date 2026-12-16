@@ -16,7 +16,10 @@ gain to a specific grounding component or verification rule. Most
 importantly, an out-of-distribution stress test shows that when expressions
 fall outside the KB's coverage the system fails closed --- rejecting 58.8\%
 of double-typo and 100\% of unseen-unit intents rather than emitting a
-plausible but wrong structure.
+plausible but wrong structure. We further probe the closed-world boundary with
+an independently authored held-out set, a learned LLM zero-shot baseline, and
+an expanded OOD analysis that quantifies both the refusal cost on legitimate
+intents and the safety leakage on illegal ones (Secs.~\ref{sec:heldout}--\ref{sec:oodx}).
 
 The broader lesson is that in safety-critical, closed-vocabulary domains,
 \emph{shared symbolic structure} is a cheap way to obtain both accuracy and
