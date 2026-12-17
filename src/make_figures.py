@@ -376,12 +376,130 @@ def table_ood_expanded() -> None:
     (TAB / "table_ood_expanded.tex").write_text(wrap_table(body, cap, "tab:oodx"), encoding="utf-8")
 
 
+# ------------------------------------------------------- round-3 additions ---
+def _sys_row(name: str, v: dict, n: int) -> str:
+    return (f"{esc(name)} & {n} & {v['slot_f1']:.3f} & {v['exact_match']:.3f} & "
+            f"{v['verify_f1']:.3f} & {v['unsafe_accept_rate']:.3f} & "
+            f"{v['valid_and_correct']:.3f} \\\\")
+
+
+def table_scaleup() -> None:
+    d = load("heldout_v3")
+    head = ("System & $n$ & Slot F1 & Exact & Ver.\\ F1 & Unsafe $\\downarrow$ & "
+            "V\\&C $\\uparrow$ \\\\")
+    rows = ["\\toprule", head, "\\midrule"]
+    for n, v in d["systems"].items():
+        rows.append(_sys_row(n, v, d["n"]))
+    rows += ["\\bottomrule"]
+    body = "\\begin{tabular}{lcccccc}\n" + "\n".join(rows) + "\n\\end{tabular}"
+    b = d["paired_bootstrap_vc_vs_llm"]
+    cap = ("Large-scale held-out evaluation (round 3). " + str(d["n"]) +
+           " intents authored in operator trouble-ticket / SON-policy-log style by "
+           "an independent LLM with no shared code path with the template renderer; "
+           + str(d["n_gold_dropped_by_consistency_check"]) + " authored labels were "
+           "discarded by an independent rule-based consistency check, and a second "
+           "independent annotation pass audited " + str(d["n_audit_subset"]) +
+           " items (agreement " + f"{d['inter_annotator_agreement']:.3f}" + "). "
+           "Paired bootstrap on V\\&C (Ours $-$ LLM baseline): "
+           f"+{b['mean']:.3f}, 95\\% CI $[{b['ci_low']:.3f}, {b['ci_high']:.3f}]$, "
+           f"{b['n_bootstrap']} resamples over {b['n_gold_valid']} gold-valid intents. "
+           "This set is LLM-authored, not collected from real operator logs.")
+    (TAB / "table_scaleup.tex").write_text(wrap_table(body, cap, "tab:scaleup", star=True), encoding="utf-8")
+
+
+def table_main_llm() -> None:
+    d = load("llm_baseline_main")
+    head = ("System & $n$ & Slot F1 & Exact & Unsafe $\\downarrow$ & V\\&C $\\uparrow$ \\\\")
+    rows = ["\\toprule", head, "\\midrule"]
+    for n, v in d["systems"].items():
+        rows.append(f"{esc(n)} & {d['n']} & {v['slot_f1']:.3f} & "
+                    f"{v['exact_match']:.3f} & {v['unsafe_accept_rate']:.3f} & "
+                    f"{v['valid_and_correct']:.3f} \\\\")
+    rows += ["\\bottomrule"]
+    body = "\\begin{tabular}{lccccc}\n" + "\n".join(rows) + "\n\\end{tabular}"
+    bd = d["baseline_disclosure"]
+    cap = ("Learned comparator on the main synthetic benchmark (round 3), fixed "
+           + str(d["n"]) + "-intent subsample (50 valid / 50 invalid). Model: "
+           + esc(bd["model"]) + "; temperature " + str(bd["decoding"]["temperature"])
+           + ", max tokens " + str(bd["decoding"]["max_tokens"]) + ", "
+           + str(d["n_llm_api_calls"]) + " API calls, one run, zero-shot prompt "
+           "with canonical names only and no access to parser, verifier or corpus.")
+    (TAB / "table_main_llm.tex").write_text(wrap_table(body, cap, "tab:mainllm"), encoding="utf-8")
+
+
+def table_3gpp() -> None:
+    p = json.loads((ROOT / "data" / "3gpp_provenance.json").read_text(encoding="utf-8"))
+    kbm = json.loads((ROOT / "data" / "imkb.json").read_text(encoding="utf-8"))["metrics"]
+    rows = ["\\toprule", "IMKB metric & Unit & Range & 3GPP spec & KPI family \\\\", "\\midrule"]
+    for m, spec in kbm.items():
+        a = p["metrics"].get(m, {})
+        lo, hi = spec["range"]
+        rows.append(f"\\texttt{{{esc(m.replace('_', ' '))}}} & {esc(spec['unit'])} & "
+                    f"[{lo:g}, {hi:g}] & {esc(a.get('spec', '---'))} & "
+                    f"{esc(a.get('family', '---'))} \\\\")
+    rows += ["\\bottomrule"]
+    body = "\\begin{tabular}{lcccl}\n" + "\n".join(rows) + "\n\\end{tabular}"
+    cap = ("3GPP provenance of the IMKB schema (round 3). Each metric name and "
+           "canonical unit is aligned to a performance-measurement family in "
+           "TS 28.552 / TS 32.425, and the intent vocabulary follows TS 28.312. "
+           "This is a traceability annotation, not validation against measured "
+           "KPI counters; ranges and compatible operators remain closed-world "
+           "engineering priors.")
+    (TAB / "table_3gpp.tex").write_text(wrap_table(body, cap, "tab:3gpp", star=True), encoding="utf-8")
+
+
+def fig_scaleup() -> None:
+    d = load("heldout_v3")["systems"]
+    keys = ["slot_f1", "exact_match", "verify_f1", "valid_and_correct"]
+    labels = ["Slot F1", "Exact", "Ver. F1", "V&C"]
+    x = np.arange(len(keys)); w = 0.34
+    fig, ax = plt.subplots(figsize=(7.4, 3.0), dpi=200)
+    for i, (n, c) in enumerate(zip(["Ours (IMKB + verify)", "LLM zero-shot baseline"],
+                                   [BLUE, AMBER])):
+        vals = [d[n][k] for k in keys]
+        ax.bar(x + (i - 0.5) * w, vals, w, label=n, color=c, edgecolor="white", linewidth=.6)
+        for j, v in enumerate(vals):
+            ax.text(x[j] + (i - 0.5) * w, v + .02, f"{v:.2f}", ha="center", fontsize=7.5)
+    ax.set_xticks(x); ax.set_xticklabels(labels)
+    ax.set_ylim(0, 1.15); ax.set_ylabel("score")
+    ax.legend(frameon=False, fontsize=8, loc="lower left", ncol=2)
+    n = load("heldout_v3")["n"]
+    ax.set_title(f"Large-scale operator-log-style held-out set (n={n})", fontsize=9)
+    fig.tight_layout(); fig.savefig(FIG / "fig7_scaleup.png"); plt.close(fig)
+
+
+def table_oos() -> None:
+    d = load("out_of_schema")["by_kind"]
+    nice = {"unseen_metric": "Unseen metric", "unseen_unit": "Unseen unit",
+            "unseen_scope": "Unseen scope", "unseen_alias": "Unseen KPI alias",
+            "unseen_metric_invalid": "Unseen metric + illegal value",
+            "unseen_unit_invalid": "Unseen unit + illegal value"}
+    rows = ["\\toprule", "Out-of-schema case & $n$ (val/inv) & Valid false reject & "
+            "Invalid unsafe accept \\\\", "\\midrule"]
+    for k, v in d.items():
+        rows.append(f"{nice.get(k, esc(k))} & {v['n']} ({v['n_valid']}/{v['n_invalid']}) & "
+                    f"{v['valid_false_reject_rate']:.3f} & "
+                    f"{v['invalid_unsafe_accept_rate']:.3f} \\\\")
+    rows += ["\\bottomrule"]
+    body = "\\begin{tabular}{lccc}\n" + "\n".join(rows) + "\n\\end{tabular}"
+    cap = ("Out-of-schema evaluation (added in response to the v3 AI review): "
+           "intents using real RAN KPI names, units, scopes or aliases ABSENT from "
+           "IMKB, with gold legality defined by real-world plausibility rather than "
+           "by the closed schema. Legitimate out-of-schema intents are refused "
+           "1.000 of the time (the full coverage cost of fail-closed behaviour), "
+           "while illegal ones are never admitted (unsafe-accept 0.000); every "
+           "rejection carries a machine-readable reason code (coverage 1.000), "
+           "which is the escalation signal for schema curation.")
+    (TAB / "table_oos.tex").write_text(wrap_table(body, cap, "tab:oos"), encoding="utf-8")
+
+
 def main() -> None:
     fig_architecture(); fig_robustness(); fig_ablation(); fig_ood(); fig_efficiency()
-    fig_generalization()
+    fig_generalization(); fig_scaleup()
     table_main(); table_ablation(); table_robustness(); table_verification()
     table_stress(); table_efficiency(); table_dataset()
     table_heldout(); table_ood_expanded()
+    table_scaleup(); table_main_llm(); table_3gpp(); table_oos()
     print("figures:", ", ".join(sorted(p.name for p in FIG.glob("*.png"))))
     print("tables :", ", ".join(sorted(p.name for p in TAB.glob("*.tex"))))
 

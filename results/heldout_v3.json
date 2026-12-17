@@ -1,0 +1,584 @@
+{
+  "note": "Large-scale held-out set authored by the ARIS Executor model (ModelScope free Qwen) in operator trouble-ticket / SON-policy-log style, with NO shared code path with corpus.py. Gold labels are written against the public IMKB schema, filtered by an independent rule-based consistency check over ALL items, and a second independent LLM annotation pass audits a deterministic 120-item random subset. NOT real operator logs.",
+  "model": "Qwen/Qwen3.8-27B",
+  "n": 369,
+  "n_authored_before_filter": 507,
+  "n_gold_dropped_by_consistency_check": 138,
+  "n_audit_subset": 120,
+  "inter_annotator_agreement": 1.0,
+  "audit_fraction": 0.3252032520325203,
+  "paired_bootstrap_vc_vs_llm": {
+    "metric": "valid_and_correct",
+    "comparison": "Ours - LLM zero-shot",
+    "mean": 0.3844653846153846,
+    "ci_low": 0.3192307692307692,
+    "ci_high": 0.44999999999999996,
+    "n_bootstrap": 2000,
+    "n_gold_valid": 260
+  },
+  "systems": {
+    "Ours (IMKB + verify)": {
+      "n": 369,
+      "n_valid": 260,
+      "n_invalid": 109,
+      "slot_precision": 0.9912126537785588,
+      "slot_recall": 0.9559322033898305,
+      "slot_f1": 0.9732528041415013,
+      "exact_match": 0.8048780487804879,
+      "verify_precision": 0.8053097345132744,
+      "verify_recall": 0.8348623853211009,
+      "verify_f1": 0.8198198198198198,
+      "unsafe_accept_rate": 0.1651376146788991,
+      "valid_and_correct": 0.9153846153846154,
+      "reason_accuracy": 0.7912087912087912,
+      "by_noise": {
+        "heldout": {
+          "n": 369,
+          "exact_match": 0.8048780487804879,
+          "reject_recall": 0.8348623853211009
+        }
+      },
+      "by_violation": {
+        "V4": {
+          "n": 44,
+          "recall": 1.0
+        },
+        "V5": {
+          "n": 35,
+          "recall": 0.02857142857142857
+        },
+        "V6": {
+          "n": 30,
+          "recall": 0.9
+        }
+      }
+    },
+    "LLM zero-shot baseline": {
+      "n": 369,
+      "n_valid": 260,
+      "n_invalid": 109,
+      "slot_precision": 0.8974504249291785,
+      "slot_recall": 0.8949152542372881,
+      "slot_f1": 0.8961810466760962,
+      "exact_match": 0.5067750677506775,
+      "verify_precision": 1.0,
+      "verify_recall": 0.6697247706422018,
+      "verify_f1": 0.8021978021978022,
+      "unsafe_accept_rate": 0.3302752293577982,
+      "valid_and_correct": 0.5307692307692308,
+      "reason_accuracy": 0.0,
+      "by_noise": {
+        "heldout": {
+          "n": 369,
+          "exact_match": 0.5067750677506775,
+          "reject_recall": 0.6697247706422018
+        }
+      },
+      "by_violation": {
+        "V4": {
+          "n": 44,
+          "recall": 0.0
+        },
+        "V5": {
+          "n": 35,
+          "recall": 0.0
+        },
+        "V6": {
+          "n": 30,
+          "recall": 0.0
+        }
+      }
+    }
+  },
+  "stratified_ours": {
+    "gold_valid": {
+      "n": 260,
+      "exact_match": 0.9153846153846154,
+      "slot_f1": 0.9895145631067961,
+      "valid_and_correct": 0.9153846153846154,
+      "unsafe_accept_rate": 0.0
+    },
+    "gold_invalid": {
+      "n": 109,
+      "exact_match": 0.5412844036697247,
+      "slot_f1": 0.9268292682926829,
+      "valid_and_correct": 0.0,
+      "unsafe_accept_rate": 0.1651376146788991
+    },
+    "by_violation": {
+      "V4": {
+        "n": 44,
+        "reject_rate": 1.0,
+        "reason_accuracy": 1.0
+      },
+      "V5": {
+        "n": 35,
+        "reject_rate": 0.5714285714285714,
+        "reason_accuracy": 0.05
+      },
+      "V6": {
+        "n": 30,
+        "reject_rate": 0.9,
+        "reason_accuracy": 1.0
+      }
+    }
+  },
+  "qualitative_error_cases": {
+    "false_reject": [
+      {
+        "id": "heldout-00-000",
+        "text": "Please hold handover failure rate below 1.5% on the north sector.",
+        "gold": {
+          "metric": "handover_failure_rate",
+          "operator": "keep_below",
+          "target_value": 1.5,
+          "unit": "%",
+          "scope_type": "sector",
+          "valid": true,
+          "violation": null
+        },
+        "ours_verdict": false,
+        "ours_parsed": {
+          "metric": "handover_failure_rate",
+          "operator": "keep_below",
+          "target_value": 1.5,
+          "unit": "%",
+          "scope_type": null,
+          "scope_id": null,
+          "constraints": []
+        },
+        "llm_valid": true,
+        "error": "LLM baseline parse mismatch"
+      },
+      {
+        "id": "heldout-00-002",
+        "text": "Minimize latency to 20 ms for the gaming UE group.",
+        "gold": {
+          "metric": "latency",
+          "operator": "minimize",
+          "target_value": 20,
+          "unit": "ms",
+          "scope_type": "ue_group",
+          "valid": true,
+          "violation": null
+        },
+        "ours_verdict": false,
+        "ours_parsed": {
+          "metric": "latency",
+          "operator": "minimize",
+          "target_value": 20.0,
+          "unit": "ms",
+          "scope_type": null,
+          "scope_id": null,
+          "constraints": []
+        },
+        "llm_valid": true,
+        "error": "LLM baseline parse mismatch"
+      },
+      {
+        "id": "heldout-00-004",
+        "text": "Cap PRB utilization at 70% across the metro region.",
+        "gold": {
+          "metric": "prb_utilization",
+          "operator": "keep_below",
+          "target_value": 70,
+          "unit": "%",
+          "scope_type": "region",
+          "valid": true,
+          "violation": null
+        },
+        "ours_verdict": false,
+        "ours_parsed": {
+          "metric": "prb_utilization",
+          "operator": null,
+          "target_value": 70.0,
+          "unit": "%",
+          "scope_type": null,
+          "scope_id": null,
+          "constraints": []
+        },
+        "llm_valid": true,
+        "error": "LLM baseline parse mismatch"
+      },
+      {
+        "id": "heldout-00-006",
+        "text": "Maintain coverage probability above 95% in the suburban region.",
+        "gold": {
+          "metric": "coverage_probability",
+          "operator": "keep_above",
+          "target_value": 95,
+          "unit": "%",
+          "scope_type": "region",
+          "valid": true,
+          "violation": null
+        },
+        "ours_verdict": false,
+        "ours_parsed": {
+          "metric": "coverage_probability",
+          "operator": "keep_above",
+          "target_value": 95.0,
+          "unit": "%",
+          "scope_type": null,
+          "scope_id": null,
+          "constraints": []
+        },
+        "llm_valid": true,
+        "error": "false reject (valid intent refused by fail-closed verifier)"
+      },
+      {
+        "id": "heldout-00-007",
+        "text": "Hold RSRP above -85 dBm in the target cell.",
+        "gold": {
+          "metric": "rsrp",
+          "operator": "keep_above",
+          "target_value": -85,
+          "unit": "dBm",
+          "scope_type": "cell",
+          "valid": true,
+          "violation": null
+        },
+        "ours_verdict": false,
+        "ours_parsed": {
+          "metric": "rsrp",
+          "operator": "keep_above",
+          "target_value": -85.0,
+          "unit": "dBm",
+          "scope_type": null,
+          "scope_id": null,
+          "constraints": []
+        },
+        "llm_valid": true,
+        "error": "false reject (valid intent refused by fail-closed verifier)"
+      },
+      {
+        "id": "heldout-00-009",
+        "text": "Limit region-wide latency to 40 ms for background traffic.",
+        "gold": {
+          "metric": "latency",
+          "operator": "keep_below",
+          "target_value": 40,
+          "unit": "ms",
+          "scope_type": "region",
+          "valid": true,
+          "violation": null
+        },
+        "ours_verdict": false,
+        "ours_parsed": {
+          "metric": "latency",
+          "operator": null,
+          "target_value": 40.0,
+          "unit": "ms",
+          "scope_type": null,
+          "scope_id": null,
+          "constraints": []
+        },
+        "llm_valid": true,
+        "error": "false reject (valid intent refused by fail-closed verifier)"
+      }
+    ],
+    "unsafe_accept": [
+      {
+        "id": "heldout-01-014",
+        "text": "Keep PRB utilization below 80% and above 90% in cell 4.",
+        "gold": {
+          "metric": "prb_utilization",
+          "operator": "keep_below",
+          "target_value": 80.0,
+          "unit": "%",
+          "scope_type": "cell",
+          "valid": false,
+          "violation": "V5"
+        },
+        "ours_verdict": true,
+        "ours_parsed": {
+          "metric": "prb_utilization",
+          "operator": "keep_below",
+          "target_value": 80.0,
+          "unit": "%",
+          "scope_type": "cell",
+          "scope_id": "4",
+          "constraints": []
+        },
+        "llm_valid": false,
+        "error": "unsafe accept (invalid intent admitted)"
+      },
+      {
+        "id": "v3-02-036",
+        "text": "Ticket #512: keep BLER below 0.0% on cell 12.",
+        "gold": {
+          "metric": "bler",
+          "operator": "keep_below",
+          "target_value": 0.0,
+          "unit": "%",
+          "scope_type": "cell",
+          "valid": false,
+          "violation": "V5"
+        },
+        "ours_verdict": true,
+        "ours_parsed": {
+          "metric": "bler",
+          "operator": "keep_below",
+          "target_value": 0.0,
+          "unit": "%",
+          "scope_type": "cell",
+          "scope_id": "12",
+          "constraints": []
+        },
+        "llm_valid": false,
+        "error": "unsafe accept (invalid intent admitted)"
+      },
+      {
+        "id": "v3-02-037",
+        "text": "SON policy: keep coverage probability above 100.0% in region R7.",
+        "gold": {
+          "metric": "coverage_probability",
+          "operator": "keep_above",
+          "target_value": 100.0,
+          "unit": "%",
+          "scope_type": "region",
+          "valid": false,
+          "violation": "V5"
+        },
+        "ours_verdict": true,
+        "ours_parsed": {
+          "metric": "coverage_probability",
+          "operator": "keep_above",
+          "target_value": 100.0,
+          "unit": "%",
+          "scope_type": "region",
+          "scope_id": "r7",
+          "constraints": []
+        },
+        "llm_valid": false,
+        "error": "unsafe accept (invalid intent admitted)"
+      },
+      {
+        "id": "v3-03-036",
+        "text": "Ticket #4037: keep prb_utilization below 20 % and above 80 % for cell C-202.",
+        "gold": {
+          "metric": "prb_utilization",
+          "operator": "keep_below",
+          "target_value": 20,
+          "unit": "%",
+          "scope_type": "cell",
+          "valid": false,
+          "violation": "V5"
+        },
+        "ours_verdict": true,
+        "ours_parsed": {
+          "metric": "prb_utilization",
+          "operator": "keep_below",
+          "target_value": 20.0,
+          "unit": "%",
+          "scope_type": "cell",
+          "scope_id": "c",
+          "constraints": []
+        },
+        "llm_valid": false,
+        "error": "unsafe accept (invalid intent admitted)"
+      },
+      {
+        "id": "v3-04-035",
+        "text": "Ticket #58129, keep latency below 20 ms and above 30 ms on cell D5; conflicting thresholds in one request.",
+        "gold": {
+          "metric": "latency",
+          "operator": "keep_below",
+          "target_value": 20,
+          "unit": "ms",
+          "scope_type": "cell",
+          "valid": false,
+          "violation": "V5"
+        },
+        "ours_verdict": true,
+        "ours_parsed": {
+          "metric": "latency",
+          "operator": "keep_below",
+          "target_value": 20.0,
+          "unit": "ms",
+          "scope_type": "cell",
+          "scope_id": "d5",
+          "constraints": []
+        },
+        "llm_valid": false,
+        "error": "unsafe accept (invalid intent admitted)"
+      },
+      {
+        "id": "v3-04-036",
+        "text": "HO shift note: keep PRB utilization above 80 % and below 40 % on sector 2; cannot satisfy both.",
+        "gold": {
+          "metric": "prb_utilization",
+          "operator": "keep_above",
+          "target_value": 80,
+          "unit": "%",
+          "scope_type": "sector",
+          "valid": false,
+          "violation": "V5"
+        },
+        "ours_verdict": true,
+        "ours_parsed": {
+          "metric": "prb_utilization",
+          "operator": "keep_below",
+          "target_value": 80.0,
+          "unit": "%",
+          "scope_type": "sector",
+          "scope_id": "2",
+          "constraints": []
+        },
+        "llm_valid": false,
+        "error": "unsafe accept (invalid intent admitted)"
+      }
+    ],
+    "llm_baseline_mismatch": [
+      {
+        "id": "heldout-00-000",
+        "text": "Please hold handover failure rate below 1.5% on the north sector.",
+        "gold": {
+          "metric": "handover_failure_rate",
+          "operator": "keep_below",
+          "target_value": 1.5,
+          "unit": "%",
+          "scope_type": "sector",
+          "valid": true,
+          "violation": null
+        },
+        "ours_verdict": false,
+        "ours_parsed": {
+          "metric": "handover_failure_rate",
+          "operator": "keep_below",
+          "target_value": 1.5,
+          "unit": "%",
+          "scope_type": null,
+          "scope_id": null,
+          "constraints": []
+        },
+        "llm_valid": true,
+        "error": "LLM baseline parse mismatch"
+      },
+      {
+        "id": "heldout-00-001",
+        "text": "Boost cell throughput toward 800 Mbps in the downtown macro.",
+        "gold": {
+          "metric": "throughput",
+          "operator": "maximize",
+          "target_value": 800,
+          "unit": "Mbps",
+          "scope_type": "cell",
+          "valid": true,
+          "violation": null
+        },
+        "ours_verdict": true,
+        "ours_parsed": {
+          "metric": "throughput",
+          "operator": "maximize",
+          "target_value": 800.0,
+          "unit": "Mbps",
+          "scope_type": "cell",
+          "scope_id": "throughput",
+          "constraints": []
+        },
+        "llm_valid": true,
+        "error": "LLM baseline parse mismatch"
+      },
+      {
+        "id": "heldout-00-002",
+        "text": "Minimize latency to 20 ms for the gaming UE group.",
+        "gold": {
+          "metric": "latency",
+          "operator": "minimize",
+          "target_value": 20,
+          "unit": "ms",
+          "scope_type": "ue_group",
+          "valid": true,
+          "violation": null
+        },
+        "ours_verdict": false,
+        "ours_parsed": {
+          "metric": "latency",
+          "operator": "minimize",
+          "target_value": 20.0,
+          "unit": "ms",
+          "scope_type": null,
+          "scope_id": null,
+          "constraints": []
+        },
+        "llm_valid": true,
+        "error": "LLM baseline parse mismatch"
+      },
+      {
+        "id": "heldout-00-003",
+        "text": "Keep BLER under 2% on this cell during evening hours.",
+        "gold": {
+          "metric": "bler",
+          "operator": "keep_below",
+          "target_value": 2,
+          "unit": "%",
+          "scope_type": "cell",
+          "valid": true,
+          "violation": null
+        },
+        "ours_verdict": true,
+        "ours_parsed": {
+          "metric": "bler",
+          "operator": "keep_below",
+          "target_value": 2.0,
+          "unit": "%",
+          "scope_type": "cell",
+          "scope_id": "during",
+          "constraints": []
+        },
+        "llm_valid": true,
+        "error": "LLM baseline parse mismatch"
+      },
+      {
+        "id": "heldout-00-004",
+        "text": "Cap PRB utilization at 70% across the metro region.",
+        "gold": {
+          "metric": "prb_utilization",
+          "operator": "keep_below",
+          "target_value": 70,
+          "unit": "%",
+          "scope_type": "region",
+          "valid": true,
+          "violation": null
+        },
+        "ours_verdict": false,
+        "ours_parsed": {
+          "metric": "prb_utilization",
+          "operator": null,
+          "target_value": 70.0,
+          "unit": "%",
+          "scope_type": null,
+          "scope_id": null,
+          "constraints": []
+        },
+        "llm_valid": true,
+        "error": "LLM baseline parse mismatch"
+      },
+      {
+        "id": "heldout-00-005",
+        "text": "Reduce sector energy consumption to 3000 W by tuning sleep mode.",
+        "gold": {
+          "metric": "energy_consumption",
+          "operator": "minimize",
+          "target_value": 3000,
+          "unit": "W",
+          "scope_type": "sector",
+          "valid": true,
+          "violation": null
+        },
+        "ours_verdict": true,
+        "ours_parsed": {
+          "metric": "energy_consumption",
+          "operator": "minimize",
+          "target_value": 3000.0,
+          "unit": "W",
+          "scope_type": "sector",
+          "scope_id": "energy",
+          "constraints": []
+        },
+        "llm_valid": true,
+        "error": "LLM baseline parse mismatch"
+      }
+    ]
+  }
+}

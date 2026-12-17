@@ -188,19 +188,126 @@ favourable corner: top accuracy with sub-millisecond latency.}
 \label{fig:eff}
 \end{figure}
 
+\subsection{Large-scale operator-log-style held-out evaluation}
+\label{sec:scaleup}
+
+The probe of Sec.~\ref{sec:heldout} used only tens of intents, which the AI
+review correctly identified as too small to support a generalization claim.
+We therefore scale the external-style test by an order of magnitude and make
+it the primary evidence. A second authoring run wrote operator
+trouble-ticket, shift-handover and SON-policy-log style utterances in
+independent batches; the authoring model again saw only the public schema and
+never \texttt{corpus.py}, \texttt{parser.py} or \texttt{verifier.py}.
+507 authored intents passed through the same independent rule-based gold
+consistency check, leaving 369 retained (138 discarded). A second
+independent annotation pass audited a deterministic 120-item random
+subset with agreement 1.000. Table~\ref{tab:scaleup} and
+Figure~\ref{fig:scaleup} report the comparison with the LLM zero-shot baseline
+on exactly the same texts.
+
+\input{tables/table_scaleup}
+
+The full system reaches slot F1 0.973, exact match 0.805, verification F1
+0.820, unsafe-accept rate 0.165 and V\&C 0.915, while the learned comparator
+reaches 0.896 / 0.507 / 0.330 / 0.531 on the same four headline metrics.
+A paired bootstrap over 260 gold-valid intents gives a V\&C gain of
+\textbf{0.384} for Ours over the LLM baseline (95\% CI
+$[0.319,\,0.450]$, 2{,}000 resamples) --- an interval far narrower than in the
+small probe. Stratified by gold validity the system keeps 0.915ALID V\&C on
+valid intents and rejects 0.835 of invalid ones. We also release
+qualitative error cases with the raw data: representative false rejects are
+legitimate utterances with ticket-style prefixes or unusual abbreviation, and
+the residual unsafe accepts are invalid intents whose surface happens to
+remain fully groundable. \textbf{These texts are LLM-authored in an
+operator-log style, not collected from a real operator's logs}; the scale,
+confidence interval and error analysis narrow, but do not close, the
+external-validity gap.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig7_scaleup.png}
+\caption{Large-scale operator-log-style held-out set (round 3): the
+training-free IMKB system against an LLM zero-shot baseline on identical
+texts.}
+\label{fig:scaleup}
+\end{figure}
+
+\subsection{Learned comparator on the main benchmark}
+\label{sec:mainllm}
+
+The v2 review noted that the learned baseline was only run on the small
+held-out set and that its configuration was under-specified. We now also run
+it on a fixed 100-intent subsample of the main synthetic benchmark
+(50 valid / 50 invalid, all six violation classes represented) and disclose
+the configuration in full: model \texttt{Qwen/Qwen3.8-27B} on ModelScope API-Inference,
+zero-shot prompt listing canonical names and scopes only, temperature
+0.7, maximum 8000 output tokens, 4 API calls, one run, and no
+access to the parser, verifier or corpus. Table~\ref{tab:mainllm} shows
+that the learned comparator reaches 0.050 exact match and 0.080 V\&C,
+against 1.000 for the symbolic system. Because the main benchmark is a
+\emph{consistency test} by construction, this result is not a generalization
+claim; it establishes that the shared schema is what produces the saturated
+scores, not merely the absence of a competitive learned comparator.
+
+\input{tables/table_main_llm}
+
+\subsection{3GPP provenance of the schema}
+\label{sec:provenance}
+
+The v2 review asked for external grounding of the eight metrics. We add an
+explicit provenance annotation (Table~\ref{tab:3gpp}): each metric name and
+canonical unit is aligned to a performance-measurement family in 3GPP
+TS~28.552 (5G) or TS~32.425 (E-UTRAN) \cite{3gpp28552,3gpp32425}, and the intent vocabulary (expectation, target, scope) follows TS~28.312 \cite{3gpp28312}. We emphasise the
+epistemic status of this addition: it is \emph{traceability}, not validation
+against measured KPI counters. The numeric ranges and operator--polarity
+compatibilities remain closed-world engineering priors, and the schema was
+not induced from the specification text.
+
+\input{tables/table_3gpp}
+
+\subsection{Out-of-schema evaluation}
+\label{sec:oos}
+
+The v3 review noted that even the large held-out set is authored against the
+\emph{same public schema}, so it probes surface robustness rather than
+behaviour on unseen vocabulary. We therefore add a dedicated out-of-schema
+suite (Table~\ref{tab:oos}) built from real RAN KPI names (\texttt{RSRQ},
+\texttt{SINR}, \texttt{RRC setup success rate}, \ldots), units
+(\texttt{Gbps}, \texttt{dB}, \texttt{kbit/s}), scopes
+(\texttt{per-beam}, \texttt{network-wide}) and aliases that are \emph{absent}
+from IMKB. Gold legality here is defined by real-world plausibility, not by the
+closed schema: 28 legitimate out-of-schema intents and 13 illegal ones.
+
+\input{tables/table_oos}
+
+The result is an honest measurement of the coverage cost: \textbf{1.000} of
+legitimate out-of-schema intents are refused, \textbf{0.000} of illegal ones
+are admitted, and every rejection carries a rule reason code (coverage
+1.000). In other words the fail-closed guarantee holds, but it is purchased at
+the price of refusing \emph{all} legal vocabulary the schema has not curated.
+This is precisely why the reason codes matter operationally: they are the
+escalation signal that tells an operator which schema entry must be added,
+rather than a silent drop. It also makes the limitation of Sec.~\ref{sec:limitations}
+quantitative instead of qualitative.
+
 \subsection{Reading the numbers honestly}
 \label{sec:honest}
 
 The 1.000 in-distribution scores should \emph{not} be read as evidence of
-general language understanding. The benchmark is generated from the same
+general language understanding. The main benchmark is generated from the same
 schema the system consumes, so a fully grounded, deterministic pipeline can
-saturate it by construction. What the experiments do establish is
-(i) an internal-consistency result: parsing and verification agree because
+saturate it by construction; we therefore explicitly demote it to a
+\emph{consistency test}, and the generalization evidence is the large
+held-out evaluation of Sec.~\ref{sec:scaleup}. What the experiments do
+establish is (i) an internal-consistency result: parsing and verification agree because
 they share one source of truth; (ii) an attribution result: ablations isolate
 exactly which grounding component or rule produces each gain; and (iii) a
 safety result: under coverage gaps the system degrades by refusing rather than
-by hallucinating. The OOD stress test in Sec.~\ref{sec:stress} and the held-out / expanded-OOD
-evaluations in Secs.~\ref{sec:heldout}--\ref{sec:oodx} are therefore an
-essential part of the evaluation, not an appendix. On independently authored
-text the system degrades to 0.481 exact match and 0.500 V\&C, which bounds
-the consistency claim and makes the result falsifiable.
+by hallucinating. The OOD stress test in Sec.~\ref{sec:stress}, the held-out / expanded-OOD
+evaluations in Secs.~\ref{sec:heldout}--\ref{sec:oodx}, and the large-scale
+held-out set, learned comparator and provenance audit of
+Secs.~\ref{sec:scaleup}--\ref{sec:oos} are therefore the core of the
+evaluation, not an appendix. On independently authored text the system
+degrades to 0.805 exact match and 0.915 V\&C over 369 intents, which
+bounds the consistency claim with a narrow confidence interval and makes the
+result falsifiable at scale.

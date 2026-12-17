@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\resizebox{\textwidth}{!}%
+{\begin{tabular}{lcccl}
+\toprule
+IMKB metric & Unit & Range & 3GPP spec & KPI family \\
+\midrule
+\texttt{handover failure rate} & \% & [0, 100] & TS 28.552 & Mobility / handover performance \\
+\texttt{throughput} & Mbps & [0, 10000] & TS 28.552 & User-plane throughput measurements \\
+\texttt{latency} & ms & [0, 1000] & TS 28.552 & Packet delay / latency measurements \\
+\texttt{bler} & \% & [0, 100] & TS 32.425 & Radio-link block error rate \\
+\texttt{prb utilization} & \% & [0, 100] & TS 28.552 & Physical resource block utilisation \\
+\texttt{energy consumption} & W & [0, 5000] & TS 28.552 & Network energy efficiency / power measurements \\
+\texttt{coverage probability} & \% & [0, 100] & TS 32.425 & Coverage / reference-signal quality measurements \\
+\texttt{rsrp} & dBm & [-140, -40] & TS 32.425 & Reference signal received power \\
+\bottomrule
+\end{tabular}}
+\caption{3GPP provenance of the IMKB schema (round 3). Each metric name and canonical unit is aligned to a performance-measurement family in TS 28.552 / TS 32.425, and the intent vocabulary follows TS 28.312. This is a traceability annotation, not validation against measured KPI counters; ranges and compatible operators remain closed-world engineering priors.}
+\label{tab:3gpp}
+\end{table*}

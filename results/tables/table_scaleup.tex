@@ -1,0 +1,14 @@
+\begin{table*}[t]
+\centering
+\resizebox{\textwidth}{!}%
+{\begin{tabular}{lcccccc}
+\toprule
+System & $n$ & Slot F1 & Exact & Ver.\ F1 & Unsafe $\downarrow$ & V\&C $\uparrow$ \\
+\midrule
+Ours (IMKB + verify) & 369 & 0.973 & 0.805 & 0.820 & 0.165 & 0.915 \\
+LLM zero-shot baseline & 369 & 0.896 & 0.507 & 0.802 & 0.330 & 0.531 \\
+\bottomrule
+\end{tabular}}
+\caption{Large-scale held-out evaluation (round 3). 369 intents authored in operator trouble-ticket / SON-policy-log style by an independent LLM with no shared code path with the template renderer; 138 authored labels were discarded by an independent rule-based consistency check, and a second independent annotation pass audited 120 items (agreement 1.000). Paired bootstrap on V\&C (Ours $-$ LLM baseline): +0.384, 95\% CI $[0.319, 0.450]$, 2000 resamples over 260 gold-valid intents. This set is LLM-authored, not collected from real operator logs.}
+\label{tab:scaleup}
+\end{table*}

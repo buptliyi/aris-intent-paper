@@ -1,0 +1,861 @@
+[
+  {
+    "id": "oos-metric-00",
+    "kind": "unseen_metric",
+    "gold_valid": true,
+    "text": "SON policy: keep RSRQ below 3 percent in cell A3.",
+    "parsed": {
+      "metric": "rsrp",
+      "operator": "keep_below",
+      "target_value": 3.0,
+      "unit": "%",
+      "scope_type": "cell",
+      "scope_id": "a3",
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V1",
+      "V2",
+      "V3"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-metric-01",
+    "kind": "unseen_metric",
+    "gold_valid": true,
+    "text": "SON policy: keep SINR below 3 percent in cell A3.",
+    "parsed": {
+      "metric": null,
+      "operator": "keep_below",
+      "target_value": 3.0,
+      "unit": "%",
+      "scope_type": "cell",
+      "scope_id": "a3",
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V4",
+      "V6"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-metric-02",
+    "kind": "unseen_metric",
+    "gold_valid": true,
+    "text": "SON policy: keep RRC connection setup success rate below 3 percent in cell A3.",
+    "parsed": {
+      "metric": null,
+      "operator": "keep_below",
+      "target_value": 3.0,
+      "unit": "%",
+      "scope_type": "cell",
+      "scope_id": "a3",
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V4",
+      "V6"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-metric-03",
+    "kind": "unseen_metric",
+    "gold_valid": true,
+    "text": "SON policy: keep E-RAB setup success rate below 3 percent in cell A3.",
+    "parsed": {
+      "metric": null,
+      "operator": "keep_below",
+      "target_value": 3.0,
+      "unit": "%",
+      "scope_type": "cell",
+      "scope_id": "a3",
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V4",
+      "V6"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-metric-04",
+    "kind": "unseen_metric",
+    "gold_valid": true,
+    "text": "SON policy: keep packet loss rate below 3 percent in cell A3.",
+    "parsed": {
+      "metric": null,
+      "operator": "keep_below",
+      "target_value": 3.0,
+      "unit": "%",
+      "scope_type": "cell",
+      "scope_id": "a3",
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V4",
+      "V6"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-metric-05",
+    "kind": "unseen_metric",
+    "gold_valid": true,
+    "text": "SON policy: keep jitter below 3 percent in cell A3.",
+    "parsed": {
+      "metric": null,
+      "operator": "keep_below",
+      "target_value": 3.0,
+      "unit": "%",
+      "scope_type": "cell",
+      "scope_id": "a3",
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V4",
+      "V6"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-metric-06",
+    "kind": "unseen_metric",
+    "gold_valid": true,
+    "text": "SON policy: keep call drop rate below 3 percent in cell A3.",
+    "parsed": {
+      "metric": null,
+      "operator": "keep_below",
+      "target_value": 3.0,
+      "unit": "%",
+      "scope_type": "cell",
+      "scope_id": "a3",
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V4",
+      "V6"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-metric-07",
+    "kind": "unseen_metric",
+    "gold_valid": true,
+    "text": "SON policy: keep PRB blocking rate below 3 percent in cell A3.",
+    "parsed": {
+      "metric": null,
+      "operator": "keep_below",
+      "target_value": 3.0,
+      "unit": "%",
+      "scope_type": "cell",
+      "scope_id": "a3",
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V4",
+      "V6"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-metric-08",
+    "kind": "unseen_metric",
+    "gold_valid": true,
+    "text": "SON policy: keep MCS distribution below 3 percent in cell A3.",
+    "parsed": {
+      "metric": null,
+      "operator": "keep_below",
+      "target_value": 3.0,
+      "unit": "%",
+      "scope_type": "cell",
+      "scope_id": "a3",
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V4",
+      "V6"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-unit-00",
+    "kind": "unseen_unit",
+    "gold_valid": true,
+    "text": "Please push downlink throughput up to 2 Gbps in sector 7.",
+    "parsed": {
+      "metric": "throughput",
+      "operator": null,
+      "target_value": null,
+      "unit": null,
+      "scope_type": "sector",
+      "scope_id": "7",
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V3",
+      "V4"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-unit-01",
+    "kind": "unseen_unit",
+    "gold_valid": true,
+    "text": "Please push downlink throughput up to 2 s in sector 7.",
+    "parsed": {
+      "metric": "throughput",
+      "operator": null,
+      "target_value": null,
+      "unit": null,
+      "scope_type": "sector",
+      "scope_id": "7",
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V3",
+      "V4"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-unit-02",
+    "kind": "unseen_unit",
+    "gold_valid": true,
+    "text": "Please push downlink throughput up to 2 dB in sector 7.",
+    "parsed": {
+      "metric": "throughput",
+      "operator": null,
+      "target_value": null,
+      "unit": null,
+      "scope_type": "sector",
+      "scope_id": "7",
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V3",
+      "V4"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-unit-03",
+    "kind": "unseen_unit",
+    "gold_valid": true,
+    "text": "Please push downlink throughput up to 2 kbit/s in sector 7.",
+    "parsed": {
+      "metric": "throughput",
+      "operator": null,
+      "target_value": null,
+      "unit": null,
+      "scope_type": "sector",
+      "scope_id": "7",
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V3",
+      "V4"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-unit-04",
+    "kind": "unseen_unit",
+    "gold_valid": true,
+    "text": "Please push downlink throughput up to 2 percent in sector 7.",
+    "parsed": {
+      "metric": "throughput",
+      "operator": null,
+      "target_value": 2.0,
+      "unit": "%",
+      "scope_type": "sector",
+      "scope_id": "7",
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V1",
+      "V3",
+      "V4"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-unit-05",
+    "kind": "unseen_unit",
+    "gold_valid": true,
+    "text": "Please push downlink throughput up to 2 ms/s in sector 7.",
+    "parsed": {
+      "metric": "throughput",
+      "operator": null,
+      "target_value": null,
+      "unit": null,
+      "scope_type": "sector",
+      "scope_id": "7",
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V3",
+      "V4"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-unit-06",
+    "kind": "unseen_unit",
+    "gold_valid": true,
+    "text": "Please push downlink throughput up to 2 Mbps/cell in sector 7.",
+    "parsed": {
+      "metric": "throughput",
+      "operator": null,
+      "target_value": 2.0,
+      "unit": "Mbps",
+      "scope_type": "cell",
+      "scope_id": "in",
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V3",
+      "V4"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-scope-00",
+    "kind": "unseen_scope",
+    "gold_valid": true,
+    "text": "Reduce latency to 20 ms network-wide for the mMTC slice.",
+    "parsed": {
+      "metric": "latency",
+      "operator": "minimize",
+      "target_value": 20.0,
+      "unit": "ms",
+      "scope_type": null,
+      "scope_id": null,
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V4"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-scope-01",
+    "kind": "unseen_scope",
+    "gold_valid": true,
+    "text": "Reduce latency to 20 ms per-beam for the mMTC slice.",
+    "parsed": {
+      "metric": "latency",
+      "operator": "minimize",
+      "target_value": 20.0,
+      "unit": "ms",
+      "scope_type": null,
+      "scope_id": null,
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V4"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-scope-02",
+    "kind": "unseen_scope",
+    "gold_valid": true,
+    "text": "Reduce latency to 20 ms per-slice-group for the mMTC slice.",
+    "parsed": {
+      "metric": "latency",
+      "operator": "minimize",
+      "target_value": 20.0,
+      "unit": "ms",
+      "scope_type": null,
+      "scope_id": null,
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V4"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-scope-03",
+    "kind": "unseen_scope",
+    "gold_valid": true,
+    "text": "Reduce latency to 20 ms per-carrier for the mMTC slice.",
+    "parsed": {
+      "metric": "latency",
+      "operator": "minimize",
+      "target_value": 20.0,
+      "unit": "ms",
+      "scope_type": null,
+      "scope_id": null,
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V4"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-scope-04",
+    "kind": "unseen_scope",
+    "gold_valid": true,
+    "text": "Reduce latency to 20 ms per-tenant for the mMTC slice.",
+    "parsed": {
+      "metric": "latency",
+      "operator": "minimize",
+      "target_value": 20.0,
+      "unit": "ms",
+      "scope_type": null,
+      "scope_id": null,
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V4"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-scope-05",
+    "kind": "unseen_scope",
+    "gold_valid": true,
+    "text": "Reduce latency to 20 ms cluster for the mMTC slice.",
+    "parsed": {
+      "metric": "latency",
+      "operator": "minimize",
+      "target_value": 20.0,
+      "unit": "ms",
+      "scope_type": null,
+      "scope_id": null,
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V4"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-alias-00",
+    "kind": "unseen_alias",
+    "gold_valid": true,
+    "text": "Ticket #101: the RSRQ looks off, cap it at 12 units.",
+    "parsed": {
+      "metric": "rsrp",
+      "operator": null,
+      "target_value": null,
+      "unit": null,
+      "scope_type": null,
+      "scope_id": null,
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V3",
+      "V4"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-alias-01",
+    "kind": "unseen_alias",
+    "gold_valid": true,
+    "text": "Ticket #102: the SINR looks off, cap it at 12 units.",
+    "parsed": {
+      "metric": null,
+      "operator": null,
+      "target_value": null,
+      "unit": null,
+      "scope_type": null,
+      "scope_id": null,
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V4",
+      "V6"
+    ],
+    "has_structure": false
+  },
+  {
+    "id": "oos-alias-02",
+    "kind": "unseen_alias",
+    "gold_valid": true,
+    "text": "Ticket #103: the RRC connection setup success rate looks off, cap it at 12 units.",
+    "parsed": {
+      "metric": null,
+      "operator": null,
+      "target_value": null,
+      "unit": null,
+      "scope_type": null,
+      "scope_id": null,
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V4",
+      "V6"
+    ],
+    "has_structure": false
+  },
+  {
+    "id": "oos-alias-03",
+    "kind": "unseen_alias",
+    "gold_valid": true,
+    "text": "Ticket #104: the E-RAB setup success rate looks off, cap it at 12 units.",
+    "parsed": {
+      "metric": null,
+      "operator": null,
+      "target_value": null,
+      "unit": null,
+      "scope_type": null,
+      "scope_id": null,
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V4",
+      "V6"
+    ],
+    "has_structure": false
+  },
+  {
+    "id": "oos-alias-04",
+    "kind": "unseen_alias",
+    "gold_valid": true,
+    "text": "Ticket #105: the packet loss rate looks off, cap it at 12 units.",
+    "parsed": {
+      "metric": null,
+      "operator": null,
+      "target_value": null,
+      "unit": null,
+      "scope_type": null,
+      "scope_id": null,
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V4",
+      "V6"
+    ],
+    "has_structure": false
+  },
+  {
+    "id": "oos-alias-05",
+    "kind": "unseen_alias",
+    "gold_valid": true,
+    "text": "Ticket #106: the jitter looks off, cap it at 12 units.",
+    "parsed": {
+      "metric": null,
+      "operator": null,
+      "target_value": null,
+      "unit": null,
+      "scope_type": null,
+      "scope_id": null,
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V4",
+      "V6"
+    ],
+    "has_structure": false
+  },
+  {
+    "id": "oos-inv-00",
+    "kind": "unseen_metric_invalid",
+    "gold_valid": false,
+    "text": "Set RSRQ to 950 percent in cell A3 (out of feasible range).",
+    "parsed": {
+      "metric": "rsrp",
+      "operator": null,
+      "target_value": 950.0,
+      "unit": "%",
+      "scope_type": "cell",
+      "scope_id": "a3",
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V1",
+      "V2",
+      "V3",
+      "V4"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-inv-01",
+    "kind": "unseen_metric_invalid",
+    "gold_valid": false,
+    "text": "Set SINR to 950 percent in cell A3 (out of feasible range).",
+    "parsed": {
+      "metric": null,
+      "operator": null,
+      "target_value": 950.0,
+      "unit": "%",
+      "scope_type": "cell",
+      "scope_id": "a3",
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V4",
+      "V6"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-inv-02",
+    "kind": "unseen_metric_invalid",
+    "gold_valid": false,
+    "text": "Set RRC connection setup success rate to 950 percent in cell A3 (out of feasible range).",
+    "parsed": {
+      "metric": null,
+      "operator": null,
+      "target_value": 950.0,
+      "unit": "%",
+      "scope_type": "cell",
+      "scope_id": "a3",
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V4",
+      "V6"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-inv-03",
+    "kind": "unseen_metric_invalid",
+    "gold_valid": false,
+    "text": "Set E-RAB setup success rate to 950 percent in cell A3 (out of feasible range).",
+    "parsed": {
+      "metric": null,
+      "operator": null,
+      "target_value": 950.0,
+      "unit": "%",
+      "scope_type": "cell",
+      "scope_id": "a3",
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V4",
+      "V6"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-inv-04",
+    "kind": "unseen_metric_invalid",
+    "gold_valid": false,
+    "text": "Set packet loss rate to 950 percent in cell A3 (out of feasible range).",
+    "parsed": {
+      "metric": null,
+      "operator": null,
+      "target_value": 950.0,
+      "unit": "%",
+      "scope_type": "cell",
+      "scope_id": "a3",
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V4",
+      "V6"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-inv-05",
+    "kind": "unseen_metric_invalid",
+    "gold_valid": false,
+    "text": "Set jitter to 950 percent in cell A3 (out of feasible range).",
+    "parsed": {
+      "metric": null,
+      "operator": null,
+      "target_value": 950.0,
+      "unit": "%",
+      "scope_type": "cell",
+      "scope_id": "a3",
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V4",
+      "V6"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-inv-06",
+    "kind": "unseen_metric_invalid",
+    "gold_valid": false,
+    "text": "Set call drop rate to 950 percent in cell A3 (out of feasible range).",
+    "parsed": {
+      "metric": null,
+      "operator": null,
+      "target_value": 950.0,
+      "unit": "%",
+      "scope_type": "cell",
+      "scope_id": "a3",
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V4",
+      "V6"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-inv-07",
+    "kind": "unseen_metric_invalid",
+    "gold_valid": false,
+    "text": "Set PRB blocking rate to 950 percent in cell A3 (out of feasible range).",
+    "parsed": {
+      "metric": null,
+      "operator": null,
+      "target_value": 950.0,
+      "unit": "%",
+      "scope_type": "cell",
+      "scope_id": "a3",
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V4",
+      "V6"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-inv-08",
+    "kind": "unseen_metric_invalid",
+    "gold_valid": false,
+    "text": "Set MCS distribution to 950 percent in cell A3 (out of feasible range).",
+    "parsed": {
+      "metric": null,
+      "operator": null,
+      "target_value": 950.0,
+      "unit": "%",
+      "scope_type": "cell",
+      "scope_id": "a3",
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V4",
+      "V6"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-invu-00",
+    "kind": "unseen_unit_invalid",
+    "gold_valid": false,
+    "text": "Never mind the limit: raise BLER to 500 Gbps in region R2.",
+    "parsed": {
+      "metric": "bler",
+      "operator": "maximize",
+      "target_value": null,
+      "unit": null,
+      "scope_type": "region",
+      "scope_id": "r2",
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V3",
+      "V4"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-invu-01",
+    "kind": "unseen_unit_invalid",
+    "gold_valid": false,
+    "text": "Never mind the limit: raise BLER to 500 s in region R2.",
+    "parsed": {
+      "metric": "bler",
+      "operator": "maximize",
+      "target_value": null,
+      "unit": null,
+      "scope_type": "region",
+      "scope_id": "r2",
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V3",
+      "V4"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-invu-02",
+    "kind": "unseen_unit_invalid",
+    "gold_valid": false,
+    "text": "Never mind the limit: raise BLER to 500 dB in region R2.",
+    "parsed": {
+      "metric": "bler",
+      "operator": "maximize",
+      "target_value": null,
+      "unit": null,
+      "scope_type": "region",
+      "scope_id": "r2",
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V3",
+      "V4"
+    ],
+    "has_structure": true
+  },
+  {
+    "id": "oos-invu-03",
+    "kind": "unseen_unit_invalid",
+    "gold_valid": false,
+    "text": "Never mind the limit: raise BLER to 500 kbit/s in region R2.",
+    "parsed": {
+      "metric": "bler",
+      "operator": "maximize",
+      "target_value": null,
+      "unit": null,
+      "scope_type": "region",
+      "scope_id": "r2",
+      "constraints": []
+    },
+    "accepted": false,
+    "reason_codes": [
+      "V3",
+      "V4"
+    ],
+    "has_structure": true
+  }
+]

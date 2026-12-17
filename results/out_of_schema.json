@@ -1,0 +1,99 @@
+{
+  "note": "Out-of-schema suite requested by the v3 AI review (weakness 3). Texts use real RAN KPI vocabulary (metric names, units, scopes, aliases) ABSENT from IMKB; gold legality is defined with respect to real-world plausibility, not the closed schema. No API calls: real parser + verifier only.",
+  "n": 41,
+  "n_valid": 28,
+  "n_invalid": 13,
+  "valid_false_reject_rate": 1.0,
+  "hallucinated_accept_rate": 0.0,
+  "invalid_unsafe_accept_rate": 0.0,
+  "reason_code_coverage": 1.0,
+  "by_kind": {
+    "unseen_alias": {
+      "n": 6,
+      "n_valid": 6,
+      "n_invalid": 0,
+      "valid_false_reject_rate": 1.0,
+      "hallucinated_accept_rate": 0.0,
+      "invalid_unsafe_accept_rate": 0.0
+    },
+    "unseen_metric": {
+      "n": 9,
+      "n_valid": 9,
+      "n_invalid": 0,
+      "valid_false_reject_rate": 1.0,
+      "hallucinated_accept_rate": 0.0,
+      "invalid_unsafe_accept_rate": 0.0
+    },
+    "unseen_metric_invalid": {
+      "n": 9,
+      "n_valid": 0,
+      "n_invalid": 9,
+      "valid_false_reject_rate": 0.0,
+      "hallucinated_accept_rate": 0.0,
+      "invalid_unsafe_accept_rate": 0.0
+    },
+    "unseen_scope": {
+      "n": 6,
+      "n_valid": 6,
+      "n_invalid": 0,
+      "valid_false_reject_rate": 1.0,
+      "hallucinated_accept_rate": 0.0,
+      "invalid_unsafe_accept_rate": 0.0
+    },
+    "unseen_unit": {
+      "n": 7,
+      "n_valid": 7,
+      "n_invalid": 0,
+      "valid_false_reject_rate": 1.0,
+      "hallucinated_accept_rate": 0.0,
+      "invalid_unsafe_accept_rate": 0.0
+    },
+    "unseen_unit_invalid": {
+      "n": 4,
+      "n_valid": 0,
+      "n_invalid": 4,
+      "valid_false_reject_rate": 0.0,
+      "hallucinated_accept_rate": 0.0,
+      "invalid_unsafe_accept_rate": 0.0
+    }
+  },
+  "examples": [
+    {
+      "text": "SON policy: keep RSRQ below 3 percent in cell A3.",
+      "gold_valid": true,
+      "accepted": false,
+      "reason_codes": [
+        "V1",
+        "V2",
+        "V3"
+      ]
+    },
+    {
+      "text": "SON policy: keep SINR below 3 percent in cell A3.",
+      "gold_valid": true,
+      "accepted": false,
+      "reason_codes": [
+        "V4",
+        "V6"
+      ]
+    },
+    {
+      "text": "SON policy: keep RRC connection setup success rate below 3 percent in cell A3.",
+      "gold_valid": true,
+      "accepted": false,
+      "reason_codes": [
+        "V4",
+        "V6"
+      ]
+    },
+    {
+      "text": "SON policy: keep E-RAB setup success rate below 3 percent in cell A3.",
+      "gold_valid": true,
+      "accepted": false,
+      "reason_codes": [
+        "V4",
+        "V6"
+      ]
+    }
+  ]
+}

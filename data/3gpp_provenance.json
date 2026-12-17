@@ -1,0 +1,20 @@
+{
+  "note": "Provenance annotation for the eight IMKB metrics: each metric name and its canonical unit are aligned to the 3GPP performance-measurement family from which they are derived. This is a schema-alignment / traceability record produced in response to the v2 AI review (weakness 4: 'IMKB not externally validated'). It is NOT a validation against measured KPI data from a live network; the paper states this distinction explicitly.",
+  "specs": {
+    "TS 28.552": "5G performance measurements (3GPP Release 18)",
+    "TS 32.425": "E-UTRAN performance measurements",
+    "TS 28.312": "Intent driven management services for mobile networks (3GPP Release 18)"
+  },
+  "intent_semantics_source": "TS 28.312 defines the intent-driven management service and the notion of an intent expectation / intent target; our operator/scope/target slots follow that service-level vocabulary.",
+  "metrics": {
+    "handover_failure_rate": {"spec": "TS 28.552", "family": "Mobility / handover performance", "unit": "%", "basis": "ratio of failed to attempted handovers, expressed as a percentage"},
+    "throughput": {"spec": "TS 28.552", "family": "User-plane throughput measurements", "unit": "Mbps", "basis": "average DL/UL user or cell throughput in Mbit/s"},
+    "latency": {"spec": "TS 28.552", "family": "Packet delay / latency measurements", "unit": "ms", "basis": "end-to-end user-plane packet delay in milliseconds"},
+    "bler": {"spec": "TS 32.425", "family": "Radio-link block error rate", "unit": "%", "basis": "ratio of erroneous transport blocks, expressed as a percentage"},
+    "prb_utilization": {"spec": "TS 28.552", "family": "Physical resource block utilisation", "unit": "%", "basis": "fraction of used PRBs relative to available PRBs, in percent"},
+    "energy_consumption": {"spec": "TS 28.552", "family": "Network energy efficiency / power measurements", "unit": "W", "basis": "site or cell power consumption in watts"},
+    "coverage_probability": {"spec": "TS 32.425", "family": "Coverage / reference-signal quality measurements", "unit": "%", "basis": "percentage of area or UEs meeting a coverage threshold"},
+    "rsrp": {"spec": "TS 32.425", "family": "Reference signal received power", "unit": "dBm", "basis": "linear-average received power of reference signals, dBm"}
+  },
+  "caveat": "Ranges and compatible operators remain engineering priors chosen for a closed-world study; they are not taken verbatim from a 3GPP normative table. Extending the schema with real KPI measurement definitions and validating them against an operator's measurement counters remains future work."
+}

@@ -1,0 +1,14 @@
+\begin{table}[t]
+\centering
+\resizebox{\columnwidth}{!}%
+{\begin{tabular}{lccccc}
+\toprule
+System & $n$ & Slot F1 & Exact & Unsafe $\downarrow$ & V\&C $\uparrow$ \\
+\midrule
+Ours (IMKB + verify) & 100 & 1.000 & 1.000 & 0.000 & 1.000 \\
+LLM zero-shot baseline & 100 & 0.792 & 0.050 & 0.380 & 0.080 \\
+\bottomrule
+\end{tabular}}
+\caption{Learned comparator on the main synthetic benchmark (round 3), fixed 100-intent subsample (50 valid / 50 invalid). Model: Qwen/Qwen3.8-27B; temperature 0.7, max tokens 8000, 4 API calls, one run, zero-shot prompt with canonical names only and no access to parser, verifier or corpus.}
+\label{tab:mainllm}
+\end{table}

@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\resizebox{\columnwidth}{!}%
+{\begin{tabular}{lccc}
+\toprule
+Out-of-schema case & $n$ (val/inv) & Valid false reject & Invalid unsafe accept \\
+\midrule
+Unseen KPI alias & 6 (6/0) & 1.000 & 0.000 \\
+Unseen metric & 9 (9/0) & 1.000 & 0.000 \\
+Unseen metric + illegal value & 9 (0/9) & 0.000 & 0.000 \\
+Unseen scope & 6 (6/0) & 1.000 & 0.000 \\
+Unseen unit & 7 (7/0) & 1.000 & 0.000 \\
+Unseen unit + illegal value & 4 (0/4) & 0.000 & 0.000 \\
+\bottomrule
+\end{tabular}}
+\caption{Out-of-schema evaluation (added in response to the v3 AI review): intents using real RAN KPI names, units, scopes or aliases ABSENT from IMKB, with gold legality defined by real-world plausibility rather than by the closed schema. Legitimate out-of-schema intents are refused 1.000 of the time (the full coverage cost of fail-closed behaviour), while illegal ones are never admitted (unsafe-accept 0.000); every rejection carries a machine-readable reason code (coverage 1.000), which is the escalation signal for schema curation.}
+\label{tab:oos}
+\end{table}

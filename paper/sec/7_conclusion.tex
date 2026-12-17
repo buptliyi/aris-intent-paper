@@ -20,6 +20,13 @@ plausible but wrong structure. We further probe the closed-world boundary with
 an independently authored held-out set, a learned LLM zero-shot baseline, and
 an expanded OOD analysis that quantifies both the refusal cost on legitimate
 intents and the safety leakage on illegal ones (Secs.~\ref{sec:heldout}--\ref{sec:oodx}).
+A second reviewer-driven round scales the held-out set to 369
+operator-log-style intents, evaluates a fully disclosed learned comparator on
+both benchmarks, and adds 3GPP provenance for the eight metrics
+(Secs.~\ref{sec:scaleup}--\ref{sec:provenance}); on the large set the system
+degrades to 0.805 exact match and 0.915 V\&C with a narrow bootstrap
+interval, so the consistency claim is bounded by external-style evidence
+rather than asserted.
 
 The broader lesson is that in safety-critical, closed-vocabulary domains,
 \emph{shared symbolic structure} is a cheap way to obtain both accuracy and

@@ -7,16 +7,20 @@ contains no real operator logs. The perfect in-distribution scores therefore
 measure consistency, not generalization; we discuss this explicitly in
 Sec.~\ref{sec:honest}, provide an OOD stress test to expose the boundary, and
 add an LLM-authored held-out set with a second-pass annotation audit
-(Sec.~\ref{sec:heldout}). That held-out set is still LLM-authored rather than
-collected from operators, is small (tens of intents), and its gold labels are
-checked against the same public schema, so it narrows but does not close the
-external-validity gap; there is no human inter-annotator study on real logs.
+(Sec.~\ref{sec:heldout}), then scale it to 369 intents in operator-log
+style with a paired-bootstrap confidence interval and qualitative error cases
+(Sec.~\ref{sec:scaleup}). Even the large set is LLM-authored rather than
+collected from operators, and its gold labels are checked against the same
+public schema, so it narrows but does not close the external-validity gap;
+there is no human inter-annotator study on real logs.
 
 \textbf{Finite knowledge base.} The current IMKB enumerates only eight
 metrics, four operator classes, five scope types and six rules. Real 3GPP
 intent catalogues are far larger, and units/ranges here stem from engineering
-priors rather than field measurements. Extending coverage requires curating
-the schema, which is manual work.
+priors rather than field measurements. The provenance annotation of
+Sec.~\ref{sec:provenance} aligns names and units to TS~28.552 / TS~32.425
+families, but this is traceability, not validation against measured KPI
+counters. Extending coverage requires curating the schema, which is manual work.
 
 \textbf{Coverage--safety trade-off.} Fail-closed behaviour is safe but
 conservative: as shown in Sec.~\ref{sec:stress}, ungroundable intents are

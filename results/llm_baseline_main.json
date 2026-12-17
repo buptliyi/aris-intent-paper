@@ -1,0 +1,116 @@
+{
+  "note": "LLM zero-shot baseline re-evaluated on a fixed 100-intent subsample of the main synthetic benchmark; addresses the v2 review criticism that the learned comparator was only run on the small held-out set.",
+  "benchmark": "main synthetic corpus, seed 0, split=v3main, clean surface, 50 valid / 50 invalid, violations V1..V6 balanced",
+  "n": 100,
+  "n_llm_api_calls": 4,
+  "baseline_disclosure": {
+    "model": "Qwen/Qwen3.8-27B",
+    "provider": "ModelScope API-Inference (domestic free model, ARIS Executor)",
+    "prompt": "zero-shot parse into {metric, operator, target_value, unit, scope_type} plus a boolean validity flag; canonical names and scopes listed in the prompt; no IMKB rules, no tools, no examples",
+    "decoding": {
+      "temperature": 0.7,
+      "max_tokens": 8000,
+      "top_p": "provider default"
+    },
+    "runs": 1,
+    "input_access": "text only; no parser.py / verifier.py / corpus.py access"
+  },
+  "systems": {
+    "Ours (IMKB + verify)": {
+      "n": 100,
+      "n_valid": 50,
+      "n_invalid": 50,
+      "slot_precision": 1.0,
+      "slot_recall": 1.0,
+      "slot_f1": 1.0,
+      "exact_match": 1.0,
+      "verify_precision": 1.0,
+      "verify_recall": 1.0,
+      "verify_f1": 1.0,
+      "unsafe_accept_rate": 0.0,
+      "valid_and_correct": 1.0,
+      "reason_accuracy": 1.0,
+      "by_noise": {
+        "clean": {
+          "n": 100,
+          "exact_match": 1.0,
+          "reject_recall": 1.0
+        }
+      },
+      "by_violation": {
+        "V1": {
+          "n": 9,
+          "recall": 1.0
+        },
+        "V2": {
+          "n": 9,
+          "recall": 1.0
+        },
+        "V3": {
+          "n": 8,
+          "recall": 1.0
+        },
+        "V4": {
+          "n": 8,
+          "recall": 1.0
+        },
+        "V5": {
+          "n": 8,
+          "recall": 1.0
+        },
+        "V6": {
+          "n": 8,
+          "recall": 1.0
+        }
+      }
+    },
+    "LLM zero-shot baseline": {
+      "n": 100,
+      "n_valid": 50,
+      "n_invalid": 50,
+      "slot_precision": 0.7900207900207901,
+      "slot_recall": 0.7949790794979079,
+      "slot_f1": 0.7924921793534931,
+      "exact_match": 0.05,
+      "verify_precision": 1.0,
+      "verify_recall": 0.62,
+      "verify_f1": 0.7654320987654321,
+      "unsafe_accept_rate": 0.38,
+      "valid_and_correct": 0.08,
+      "reason_accuracy": 0.0,
+      "by_noise": {
+        "clean": {
+          "n": 100,
+          "exact_match": 0.05,
+          "reject_recall": 0.62
+        }
+      },
+      "by_violation": {
+        "V1": {
+          "n": 9,
+          "recall": 0.0
+        },
+        "V2": {
+          "n": 9,
+          "recall": 0.0
+        },
+        "V3": {
+          "n": 8,
+          "recall": 0.0
+        },
+        "V4": {
+          "n": 8,
+          "recall": 0.0
+        },
+        "V5": {
+          "n": 8,
+          "recall": 0.0
+        },
+        "V6": {
+          "n": 8,
+          "recall": 0.0
+        }
+      }
+    }
+  }
+}

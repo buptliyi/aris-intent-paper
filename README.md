@@ -39,7 +39,7 @@ python src/verify_reproducibility.py     # read-only audit, must print AUDIT: PA
 ```
 
 The **primary submission PDF is `submit/IMKB-Intent-CVPR2026.pdf`**, compiled
-from the official CVPR 2026 author kit (8 pages, 5 figures, 7 tables, clean
+from the official CVPR 2026 author kit (12 pages, 7 figures, 13 tables, clean
 BibTeX, zero overfull boxes). `submit/IMKB-Intent.pdf` is a content-equivalent
 backup for machines without TeX. Both are built from the same
 `results/*.json`.
@@ -105,6 +105,35 @@ fail-closed cost separately: valid false-reject 0.200 / 0.000 / 0.200 and
 invalid unsafe-accept **0.000 / 0.000 / 0.000** for paraphrase / negation /
 multi-intent, with V&C 0.800 / 1.000 / 0.650.
 
+### 2c. Third reviewer-driven round (v3)
+
+Responding to the six remaining weaknesses of the v2 review (`review-stage/AI_REVIEW_SCORE_V2.md`),
+implemented by `src/improve_v3.py` with the ARIS Executor model (ModelScope free Qwen)
+and an ARIS agent run recorded in `review-stage/ARIS_IMPROVEMENT_LOG_V3.md`:
+
+- **Large-scale held-out set**: 507 operator trouble-ticket / shift-handover /
+  SON-policy-log style intents authored in independent batches, 138 discarded by
+  the independent rule-based gold check, **369 retained**, and 120 audited
+  by a second independent annotation pass (agreement 1.000).
+- **Fully disclosed learned comparator** on both the held-out set and a fixed
+  100-intent subsample of the main benchmark (model, prompt, temperature,
+  max tokens, number of calls and runs recorded in `results/llm_baseline_main.json`).
+- **3GPP provenance** for all eight metrics (`data/3gpp_provenance.json`), explicitly
+  labelled traceability rather than validation against measured KPI counters.
+- **Re-framing**: the saturated main benchmark is demoted to a consistency test;
+  the large held-out evaluation is the primary generalization evidence.
+
+| System (n=369) | Slot F1 | Exact | Ver. F1 | Unsafe ↓ | V&C ↑ |
+|---|---|---|---|---|---|
+| **Ours (IMKB + verify)** | 0.973 | 0.805 | 0.820 | 0.165 | 0.915 |
+| LLM zero-shot baseline | 0.896 | 0.507 | 0.802 | 0.330 | 0.531 |
+
+Paired bootstrap on V&C over 260 gold-valid intents: **+0.384**,
+95% CI [0.319, 0.450]. On the main benchmark the LLM baseline reaches
+0.050 exact match vs 1.000 for the symbolic system. These texts
+are **LLM-authored in operator-log style, not real operator logs**; the paper
+states this explicitly.
+
 ---
 
 ## 3. Repository layout
@@ -112,6 +141,7 @@ multi-intent, with V&C 0.800 / 1.000 / 0.650.
 ```
 .
 ├── data/imkb.json              # the Intent Meta-Knowledge Base (the only source of domain knowledge)
+├── data/3gpp_provenance.json   # v3: 3GPP TS 28.552 / 32.425 / 28.312 provenance annotation
 ├── src/
 │   ├── imkb.py                 # load + index the KB
 │   ├── corpus.py               # deterministic benchmark generator + gold labels + OOD stress set
@@ -121,13 +151,15 @@ multi-intent, with V&C 0.800 / 1.000 / 0.650.
 │   ├── metrics.py              # slot/exact/verification/V&C/reason metrics + paired bootstrap
 │   ├── run_experiments.py      # main runner -> results/*.json + results/raw/seed*.json
 │   ├── make_figures.py         # JSON -> figures + LaTeX tables
-│   └── improve_experiments.py  # v2: LLM-authored held-out set, LLM baseline, expanded OOD
+│   ├── improve_experiments.py  # v2: LLM-authored held-out set, LLM baseline, expanded OOD
+│   ├── improve_v3.py           # v3: 300+ operator-log-style held-out set, main-benchmark LLM baseline
+│   ├── fill_v3.py              # patch paper numbers from results/*.json (no hand-typed values)
 │   └── make_pdf.py             # JSON + figures -> standalone PDF (no TeX required)
 ├── results/
 │   ├── *.json                  # all aggregates
 │   ├── raw/seed{0..4}.json     # per-sample gold + per-system predictions
-│   ├── figures/*.png           # 6 figures used in the paper
-│   └── tables/*.tex            # 9 LaTeX tables used in the paper
+│   ├── figures/*.png           # 7 figures used in the paper
+│   └── tables/*.tex            # 13 LaTeX tables used in the paper
 ├── paper/                      # self-contained CVPR 2026 LaTeX project
 │   ├── main.tex, main.bib, preamble.tex, cvpr.sty, ieeenat_fullname.bst
 │   ├── sec/*.tex               # 8 sections of the English paper
